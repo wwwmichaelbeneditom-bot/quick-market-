@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quick Market - Mercado Rápido | MBM</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#fff7ed;color:#111;padding-bottom:80px}
+header{background:#111;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:22px}header p{margin:2px;font-size:12px;color:#fbbf24}
+#fbStatus{text-align:center;font-weight:900;padding:8px;background:#fef3c7}
+.card{background:#fff;border:1px solid #ddd;border-radius:14px;padding:12px;margin:10px;box-shadow:0 2px 8px #0001}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:15px}
+button{padding:11px;border:0;border-radius:10px;font-weight:800;cursor:pointer}
+.btnG{background:#16a34a;color:#fff}.btnO{background:#f97316;color:#fff}.btnR{background:#dc2626;color:#fff}.btnBlue{background:#2563eb;color:#fff}.btnGold{background:#c9a227;color:#111}.btnSmall{padding:7px 10px;font-size:13px}
+.hidden{display:none!important}.catRow{display:flex;gap:8px;overflow-x:auto;padding:6px 10px}
+.catItem{min-width:70px;background:#fff;border:2px solid #eee;border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer}
+.catItem.active{border-color:#f97316;background:#fff7ed}.catItem .ico{font-size:22px;display:block}.catItem .txt{font-size:11px;font-weight:800}
+.badge{background:#dcfce7;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:800}
+.price{font-size:20px;font-weight:900}.locked{opacity:.6}
+.payOpt{width:100%;text-align:left;background:#fff;border:2px solid #eee;padding:10px;margin:5px 0;border-radius:10px}
+.payOpt.active{border-color:#16a34a;background:#f0fdf4}.sundayBanner{background:#16a34a;color:#fff;text-align:center;padding:10px;border-radius:10px;font-weight:900}
+.termsBox{font-size:14px;line-height:1.6}.termsBox h3{color:#b45309;margin-top:18px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:8px;z-index:20}
+nav button{background:none;color:#fff;font-size:12px}#admSecret{position:fixed;bottom:70px;right:8px;color:#fff7ed;font-size:20px;z-index:30}
+#adBubble{position:fixed;right:10px;bottom:70px;width:150px;height:110px;background:#111;color:#fff;border-radius:14px;overflow:hidden;display:none;z-index:40;border:2px solid #c9a227}
+#adBubble video{position:absolute;width:100%;height:100%;object-fit:cover}
+#adModal{position:fixed;inset:0;background:#000d;display:none;flex-direction:column;align-items:center;justify-content:center;padding:14px;z-index:99}
+#adModal video{width:100%;max-height:60vh;background:#000}
+</style></head>
+<body>
+<header><h1>Quick Market 🏬</h1><p>Mercado Rápido | MBM - Maputo</p></header>
+<div id="fbStatus">🟡 A ligar ao Firebase...</div>
+
+<div id="loginBox">
+<div class="card"><h2>🏠 Início</h2>
+<p id="visitCount"></p>
+<input id="search" placeholder="🔍 Pesquisar produto ou loja..." oninput="render()">
+<div class="catRow" id="catRow"></div>
+<div id="allCats" class="hidden"></div>
+<button class="btnBlue" onclick="toggleLogin()" id="loginToggleBtn" style="width:100%">👤 Entrar como Cliente ▼</button>
+<div id="loginForm" class="hidden"><input id="cName" placeholder="Teu nome"><input id="cPhone" placeholder="Teu telefone"><button class="btnG" onclick="loginClient()" style="width:100%">Entrar</button></div>
+<div id="myMsgs" class="hidden"><h4>📩 Minhas Mensagens</h4><div id="myMsgsList"></div><input id="replyInput" placeholder="Responder ao ADM..."><button class="btnO" onclick="replyToAdm()" style="width:100%">Responder</button></div>
+<button class="btnO" onclick="testNotif()" style="width:100%;margin-top:8px">🔔 Testar Notificação</button>
+</div>
+
+<div class="card" id="sellerBox">
+<h2>🏪 Vender - Cadastro Vendedor</h2>
+<p style="font-size:12px">Preenche tudo verdadeiro. Espera aprovação do ADM.</p>
+<input id="sName" placeholder="Nome verdadeiro *">
+<input id="sStore" placeholder="Nome da loja / banca *">
+<input id="sPhone" placeholder="Telefone *">
+<input id="sWA" placeholder="WhatsApp">
+<input id="sAlt" placeholder="Telefone alternativo">
+<input id="sBI" placeholder="Nº do BI *">
+<select id="sHasStore"><option value="Sim">Tenho loja física - Sim</option><option value="Não">Não tenho loja - Banca / Ambulante</option></select>
+<input id="sExactAddr" placeholder="Endereço exato da loja">
+<select id="sBancaType"><option value="">Tipo de banca (se não tens loja)</option><option>Contentor</option><option>Banca de Mercado</option><option>Banca na Rua</option><option>Ambulante</option><option>Outro</option></select>
+<input id="sBancaLocal" placeholder="Local da banca ex: Mercado Xipamanine">
+<input id="sAve" placeholder="Avenida / Rua"><input id="sNum" placeholder="Nº da casa"><input id="sBairro" placeholder="Bairro">
+<label>O que vendes? *</label>
+<select id="sCat"><option value="">Escolhe categoria</option></select>
+<select id="sTaxa"><option value="10">Baixa / Média Renda - 10 MTS/dia</option><option value="15">Alta Renda - 15 MTS/dia</option></select>
+<label style="display:block;margin-top:8px"><input type="checkbox" id="acceptTerms" style="width:auto"> Li e aceito os <b onclick="showSection('termsSection')" style="color:#2563eb;text-decoration:underline;cursor:pointer">Termos e Condições Aplicáveis</b></label>
+<button class="btnG" onclick="submitSeller()" style="width:100%">📩 ENVIAR PARA APROVAÇÃO</button>
+<p id="sellerMsg"></p>
+<div><h4>📸 Fotos do Produto - Grelha</h4><p id="gridInfo">0 / 6 fotos</p><select id="photoMode" onchange="updateGridInfo()"><option value="6">Normal - até 6 fotos</option><option value="12">Avançado - até 12 fotos</option></select><div id="photoGrid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px"></div><input type="file" id="photoInput" accept="image/*" multiple style="display:none" onchange="addPhotos(event)"><button class="btnBlue" onclick="document.getElementById('photoInput').click()" style="width:100%">➕ Adicionar Fotos</button><button class="btnG" onclick="publishPhotos()" style="width:100%;margin-top:6px">✅ Publicar Fotos</button></div>
+<div style="margin-top:10px"><h4>📩 Mensagens do Vendedor</h4><div id="sellerMsgsList"></div><input id="sellerReplyInput" placeholder="Responder ao ADM..."><button class="btnO" onclick="replyToAdm2()" style="width:100%">Responder</button></div>
+</div><div class="card" id="adminBox">
+<h2>🔐 ADM - MBM</h2>
+<p style="font-size:12px">ADM com PIN + TOKEN. Define na primeira vez, guarda bem.</p>
+<div id="admSetup" class="hidden" style="border:2px dashed #f97316;padding:10px;border-radius:12px">
+<h3>🔧 Primeira vez - Define o teu código ADM</h3>
+<input id="setupPin" type="password" placeholder="Define PIN - 12 dígitos" maxlength="12">
+<input id="setupToken" type="password" placeholder="Define TOKEN - 12 dígitos" maxlength="12">
+<button class="btnO" onclick="saveFirstPin()" style="width:100%">💾 Guardar Código ADM</button><p id="setupMsg"></p>
+</div>
+<div id="admLoginBox">
+<input id="adminPin" type="password" placeholder="PIN ADM - 12 dígitos" maxlength="12">
+<input id="adminToken" type="password" placeholder="TOKEN - 12 dígitos" maxlength="12">
+<button class="btnD" onclick="adminLogin()" style="width:100%;background:#111;color:#fff">ENTRAR COMO ADM</button>
+<p id="adminMsg" style="color:red;font-weight:800"></p>
+</div>
+<div id="adminPanel" class="hidden">
+<h2>📊 Painel ADM</h2>
+<div class="card"><h3>1️⃣ VENDEDORES - Aprovar</h3><div id="pending"></div></div>
+<div class="card"><h3>2️⃣ PAGAMENTOS</h3><p>M-Pesa 842835675 | E-Mola 872835675 | M.Bim 357003457 | NIB 000100000035700345757 | NUIB 202410000485505</p><div id="payments"></div></div>
+<div class="card"><h3>3️⃣ ANÚNCIOS</h3><input id="adTitle" placeholder="Titulo anuncio"><input id="adVideo" placeholder="Link vídeo ou sobe do telefone"><input id="adNumber" placeholder="Numero ex: 25884..."><input id="adSecs" placeholder="Segundos: 15, 30 ou 45" type="number"><input id="adDays" placeholder="Dias no ar ex: 3" type="number"><button class="btnO" onclick="admPublishAd()" style="width:100%">📢 PUBLICAR ANÚNCIO</button><div id="adsList"></div></div>
+<div class="card"><h3>4️⃣ 📩 MENSAGENS</h3><textarea id="broadcastMsg" placeholder="Mensagem para todos..."></textarea><button class="btnO" onclick="sendBroadcast()" style="width:100%">📢 ENVIAR PARA TODOS</button><div id="admRepliesList"></div><div id="claimsList"></div></div>
+<div class="card"><h3>5️⃣ 🎁 BÓNUS - Dias Grátis</h3><button class="btnGold" onclick="toggleBonusList()" style="width:100%">📋 VER LISTA - Dar Dias Grátis</button><div id="bonusList" class="hidden"><div id="bonusRows"></div><input id="bonusDays" type="number" placeholder="Dias grátis ex: 3"><button class="btnG" onclick="giveFreeDays()" style="width:100%">✅ AUTORIZAR DIAS GRÁTIS</button><p id="bonusMsg"></p></div></div>
+<div class="card"><h3>🚫 Bloquear Publicação</h3><div id="blockList"></div></div>
+</div>
+<button onclick="show('loginBox')">Voltar para Compradores</button>
+</div>
+
+<h2 id="productsTitle">Destaques para você</h2>
+<div id="catMsg" style="font-weight:800;color:#f97316"></div>
+<div id="products"></div>
+
+<div id="paySection" class="card"><h3>💰 Como Pagar Taxa</h3><p style="font-size:12px">Sentimos por ti ❤️ - Paga mais tempo, ganha desconto!</p><div class="sundayBanner">⛪ Domingo não se paga taxa</div><div style="display:flex;gap:8px;margin-top:8px"><div class="card" id="colBaixa" style="flex:1"><b>Baixa / Média Renda</b><p style="font-size:22px;font-weight:900;color:#16a34a">10 MTS / dia</p><button class="btnG" onclick="selectRenda('baixa')" style="width:100%">Escolher Baixa</button></div><div class="card" id="colAlta" style="flex:1"><b>Alta Renda</b><p style="font-size:22px;font-weight:900;color:#f97316">15 MTS / dia</p><button class="btnO" onclick="selectRenda('alta')" style="width:100%">Escolher Alta</button></div></div>
+<p style="font-weight:800">⏱️ Escolhe quanto tempo queres pagar - com desconto:</p>
+<button class="payOpt" onclick="selectDays(1,this)">📅 1 Dia <span style="float:right">10 / 15 MTS</span></button>
+<button class="payOpt" onclick="selectDays(3,this)">📅 3 Dias <span style="float:right">30 / 45 MTS</span></button>
+<button class="payOpt" onclick="selectDays(7,this)">📅 1 Semana <span style="float:right;color:#16a34a">45 / 95 MTS</span><br><span>Desconto Baixa: 25 MTS | Desconto Alta: 10 MTS</span></button>
+<button class="payOpt" onclick="selectDays(14,this)">📅 2 Semanas <span style="float:right;color:#16a34a">85 / 190 MTS</span><br><span>Desconto Baixa: 55 MTS | Desconto Alta: 20 MTS</span></button>
+<button class="payOpt" onclick="selectDays(30,this)">📅 1 Mês <span style="float:right;color:#16a34a">180 / 390 MTS</span><br><span>Desconto Baixa: 120 MTS | Desconto Alta: 60 MTS</span></button>
+<div id="payTotal" style="background:#f0fdf4;border:2px solid #16a34a;border-radius:12px;padding:10px;font-weight:900;text-align:center">Escolhe renda + dias para ver o total</div>
+<p>M-Pesa: <b>842835675</b> | E-Mola: <b>872835675</b> | M.Bim Conta: <b>357003457</b><br>NIB: <b>000100000035700345757</b> | NUIB: <b>202410000485505</b></p>
+<input id="payCode" placeholder="Código M-Pesa / E-Mola ex: AB123CD456"><button class="btnG" onclick="submitPay()">Enviar Comprovativo</button><p id="payMsg"></p>
+</div>
+
+<div id="termsSection" class="card hidden"><div class="termsBox">
+<h2 style="text-align:center">📜 Termos e Condições Aplicáveis<br>Quick Market — Mercado Rápido | MBM</h2>
+<p style="text-align:center;color:#666;font-size:12px">Última atualização: Dezembro 2026 | Maputo, Moçambique | ADM: 842835675</p>
+<p>Ao usar a Quick Market, seja como <b>Administrador, Vendedor ou Cliente</b>, aceitas estes Termos e Condições Aplicáveis. Lê com calma. Está escrito de forma clara para proteger todos e para que, se houver problema, cada um saiba como se defender.</p>
+<h3>1. O que é a Quick Market</h3><p>A Quick Market é o nosso <b>Mercado Rápido</b> — uma iniciativa nativa, criada em Moçambique, que liga <b>vendedores</b> a <b>clientes</b>. A Quick Market <b>não vende os produtos</b>. Quem vende é o vendedor. A Quick Market só mostra, organiza e ajuda a contactar. A compra, entrega e pagamento do produto são combinados <b>diretamente entre vendedor e cliente</b>, por WhatsApp, chamada ou SMS.</p>
+<h3>2. Para o Administrador (ADM - MBM)</h3>
+<h4>2.1 Direitos do ADM</h4><p>- Aprovar ou rejeitar qualquer vendedor ou publicação.<br>- Bloquear publicação inadequada, falsa, ofensiva, ilegal ou que engane clientes.<br>- Atribuir ou retirar selos: Elite, Certificado, Verde, Cliente Fiel e Selos da Semana.<br>- Dar ou retirar dias grátis, bónus e descontos.<br>- Suspender vendedor que não paga taxa, que mente, que falta com respeito ou que quebra as regras.<br>- Mudar preços, taxas, descontos e regras, avisando antes dentro do APP.</p>
+<h4>2.2 Deveres do ADM</h4><p>- Tratar todos com respeito e sem favoritismo.<br>- Guardar com segredo o BI, foto do BI e dados privados dos vendedores. Só o ADM vê.<br>- O Administrador confirma apenas o pagamento das taxas da Quick Market (Mercado Rápido), com comprovativo válido. O ADM não confirma, não recebe e não se responsabiliza por outros valores alheios, como pagamentos de produtos entre cliente e vendedor.<br>- Responder a denúncias e reclamações em tempo razoável.<br>- Não cobrar taxa no Domingo. Domingo é grátis para todos.</p>
+<h3>3. Para os Vendedores</h3><h4>3.1 Para vender, tens que:</h4><p>- Dar nome verdadeiro, telefone verdadeiro, BI verdadeiro e endereço / local da banca verdadeiro.<br>- Esperar aprovação do ADM. Sem aprovação + sem pagamento, não podes postar.<br>- Aceitar estes Termos e Condições Aplicáveis. Se não aceitares, não podes vender.</p>
+<h4>3.2 Taxas e Descontos - Sentimos por ti</h4><p>- Baixa / Média Renda: 10 MTS por dia.<br>- Alta Renda: 15 MTS por dia.<br>- 1 Semana Baixa: 45 MTS (desconto 25 MTS). Alta: 95 MTS (desconto 10 MTS).<br>- 2 Semanas Baixa: 85 MTS (desconto 55 MTS). Alta: 190 MTS (desconto 20 MTS).<br>- 1 Mês Baixa: 180 MTS (desconto 120 MTS). Alta: 390 MTS (desconto 60 MTS).<br>- <b>Domingo não se paga taxa.</b> Se pagaste 1 semana, o Domingo dentro dela não conta como dia pago, é bónus.<br>- Se não pagares, a tua publicação fica trancada / bloqueada até pagares. Não há reembolso de dias já usados.</p>
+<h4>3.3 O que o vendedor NÃO pode fazer</h4><p>- Mentir no preço, na foto, no estado do produto (dizer novo quando é usado).<br>- Publicar produto roubado, falso, ilegal, armas, drogas, pornografia ou conteúdo ofensivo.<br>- Usar foto de outra pessoa sem autorização.<br>- Faltar com respeito ao cliente ou ao ADM, insultar, ameaçar.<br>- Praticar burla, fraude, dolo, má-fé, engano ou qualquer prática ilícita contra clientes ou contra a plataforma.<br>- Tentar enganar o sistema, criar contas falsas para ganhar bónus.<br>- Se quebrar, o ADM pode bloquear, retirar selos e suspender sem aviso prévio, e o vendedor perde os dias pagos não usados.</p>
+<h4>3.4 Fotos - Grelha</h4><p>- Normal: até 6 fotos. Avançado: até 12 fotos.<br>- A grelha cresce gradualmente. Podes apagar ou substituir cada foto.<br>- As fotos têm que ser do teu produto real.</p>
+<h3>4. Para os Clientes</h3><h4>4.1 Direitos do Cliente - Direito de Ver, de Denunciar e de Defesa</h4><p>- <b>Direito de ver:</b> Ver produtos, preços, loja, vendedor, fotos reais e estado do produto antes de comprar. Tem direito a informação clara, verdadeira e completa, sem engano.<br>- <b>Direito de perguntar:</b> Perguntar tudo antes de pagar: estado, entrega, garantia, origem do produto.<br>- <b>Direito de denunciar:</b> Denunciar vendedor ou publicação em caso de <b>burla, fraude, dolo, má-fé, engano, falsidade, publicidade enganosa, venda de produto falso, roubado ou defeituoso, ou qualquer prática ilícita</b>. A denúncia pode ser feita ao ADM por WhatsApp / SMS / Chamada (842835675), com provas: conversas, fotos, comprovativo de pagamento.<br>- <b>Direito de defesa:</b> Em caso de burla, fraude ou dolo, o Cliente tem direito a apresentar provas, a ser ouvido pelo ADM, e a ver o vendedor bloqueado se a burla for provada. O ADM deve ouvir os dois lados antes de decidir, garantindo o contraditório.<br>- <b>Direito de não comprar:</b> Não és obrigado a comprar só porque falaste no WhatsApp. A conversa não é contrato de compra.<br>- <b>Direito à proteção:</b> O ADM não vai expor os teus dados privados a terceiros. A tua denúncia é tratada com sigilo.</p>
+<h4>4.2 Deveres do Cliente</h4><p>- Não insultar, não ameaçar, não fazer pedidos falsos ou denúncias falsas. Denúncia falsa, com má-fé, também pode levar a bloqueio do denunciante.<br>- Confirmar o produto antes de pagar. A Quick Market não devolve dinheiro pago direto ao vendedor.<br>- Se o vendedor te enganar, guarda as conversas, fotos e comprovativo e denuncia ao ADM. Sem provas, fica difícil defender-te.<br>- Em caso de burla, fraude ou dolo, deves denunciar de imediato, para o ADM bloquear o vendedor e proteger outros clientes.</p>
+<h4>4.3 Cliente Fiel</h4><p>- Quem visita a Quick Market com maior frequência (10+ visitas) pode receber o Selo Cliente Fiel, atribuído só pelo ADM. O selo não dá desconto automático, mas mostra que és cliente de confiança.</p>
+<h3>5. Pagamentos - M-Pesa, E-Mola, M.Bim</h3><p>- Taxas pagam-se para: M-Pesa 842835675 | E-Mola 872835675 | M.Bim Conta 357003457 | NIB 000100000035700345757 | NUIB 202410000485505.<br>- Guarda sempre o código M-Pesa / E-Mola. Sem código, o ADM não pode confirmar.<br>- Doações são voluntárias e não são reembolsáveis. Ajudam a Quick Market a crescer.<br>- A Quick Market não guarda dinheiro de clientes para vendedores. O cliente paga direto ao vendedor.</p>
+<h3>6. Selos - Só ADM Atribui</h3><p>- Selos Elite, Certificado, Verde, Cliente Fiel e Semana só aparecem na aba ADM e só o ADM atribui aos escolhidos.<br>- Selo não significa que o ADM garante o produto. Significa que o vendedor foi verificado / é fiel / pagou a tempo.<br>- O ADM pode retirar o selo se o vendedor quebrar as regras.</p>
+<h3>7. Bloqueio, Defesa e Encaminhamento à Unidade Policial - Contraditório</h3><p>- Se o ADM bloquear a tua publicação, podes falar com o ADM por WhatsApp / SMS / Chamada (842835675) e mostrar prova de que está tudo certo. Tens direito a ser ouvido.<br>- Se o cliente te acusar injustamente de burla, fraude ou dolo, guarda as tuas conversas e fotos. O ADM vai ouvir os dois lados antes de decidir, garantindo o contraditório e a presunção de boa-fé até prova em contrário.<br>- Se o vendedor te enganar, guarda tudo e denuncia. O ADM pode bloquear o vendedor e avisar outros, sem expor o teu BI.<br>- <b>Encaminhamento à unidade policial:</b> Caso se comprove, de facto, a prática de burla, fraude, dolo ou qualquer prática ilícita, e o vendedor, depois de devidamente notificado pelo ADM, recusar responsabilizar-se, devolver, trocar ou reparar o prejuízo, o caso poderá ser encaminhado à unidade policial / esquadra mais próxima, para os devidos procedimentos legais, com as provas recolhidas (conversas, fotos, comprovativo). A Quick Market e o seu Administrador actuam apenas como mediadores e encaminhadores do caso, não se responsabilizam pela decisão final das autoridades, nem pela devolução de valores pagos directamente entre cliente e vendedor. A decisão cabe exclusivamente às autoridades competentes.<br>- Nenhuma parte pode ameaçar ou expor dados privados (BI, foto do BI) de outra pessoa. Quem fizer isso é bloqueado na hora.</p>
+<h3>8. Privacidade</h3><p>- BI, foto do BI, endereço exato e número alternativo são só para o ADM ver. Não aparecem para o público.<br>- Nome da loja, vendedor, telefone / WhatsApp público e fotos do produto aparecem para o público, porque são precisos para vender.<br>- Ao aceitar, concordas que o ADM veja os teus dados de cadastro para aprovar.</p>
+<h3>9. Limites da Quick Market</h3><p>- A Quick Market não é responsável por: qualidade do produto, entrega atrasada, produto danificado depois da entrega, ou dinheiro pago direto ao vendedor sem confirmar.<br>- A Quick Market faz o máximo para bloquear vendedores maus, mas o cliente deve sempre confirmar antes de pagar.<br>- Se o APP falhar, a Quick Market tenta resolver, mas não paga perdas indiretas.</p>
+<h3>10. Notificações</h3><p>- Ao aceitar, concordas em receber notificações por toque / pop-out sempre que alguém publicar um novo produto, quando o ADM te enviar mensagem, ou quando houver anúncio novo. Podes ativar ou desativar nas definições do teu telefone, mas se desativares podes perder novos produtos.</p>
+<h3>11. Mudanças</h3><p>- O ADM pode mudar estes Termos e Condições Aplicáveis. Quando mudar, vai avisar dentro do APP. Se continuares a usar, aceitas a nova versão.<br>- Se não concordares, podes parar de usar e pedir para remover a tua conta ao ADM.</p>
+<p style="text-align:center;font-weight:900">Ao clicar em Aceito, confirmas que leste e aceitas tudo. Obrigado por fazeres parte da Quick Market — Mercado Rápido. 🏬</p>
+</div><button onclick="hideSections()">Fechar</button></div><div id="adBubble"><video id="adBubbleVideo" muted autoplay loop playsinline src="https://www.w3schools.com/html/mov_bbb.mp4"></video><div style="z-index:1;padding:6px;pointer-events:none">📢 QUICK MARKET<br>5 DIAS GRÁTIS</div></div>
+<div id="adModal"><div style="color:#fff;width:100%;display:flex;justify-content:space-between"><b id="adModalTitle">Anúncio MBM</b><button onclick="closeAd()" style="background:#fff">✕ Fechar</button></div><video id="adFullVideo" muted loop playsinline style="margin-top:10px"></video><p id="adTimer" style="color:#fff">15s</p><div style="display:flex;gap:8px;width:100%"><button id="adSoundBtn" onclick="toggleAdSound()" style="background:#fff;flex:1">🔇 Som</button><a id="adCta" href="#" target="_blank" style="flex:2"><button id="adCtaBtn" style="background:#16a34a;color:#fff;width:100%">💬 WhatsApp</button></a></div></div>
+<nav><button onclick="show('loginBox')">🏠 Início</button><button onclick="showSection('paySection')">💰 Como Pagar Taxa</button><button onclick="show('sellerBox')">🏪 Vender</button><button onclick="showSection('termsSection')">📜 Termos</button></nav>
+<div id="admSecret" onclick="secretAdm()">•</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+// === 1. FIREBASE - COLA AQUI O TEU CONFIG DO FIREBASE CONSOLE ===
+// Vai em Firebase Console > Project Settings > Your apps > Web > copia o firebaseConfig
+// Se não colares, a loja funciona em modo local (só neste telefone) até colares.
+const firebaseConfig = {
+  apiKey: "COLA_AQUI_TEU_APIKEY",
+  authDomain: "quick-market-38ae6.firebaseapp.com",
+  databaseURL: "https://quick-market-38ae6-default-rtdb.firebaseio.com",
+  projectId: "quick-market-38ae6",
+  storageBucket: "quick-market-38ae6.appspot.com",
+  messagingSenderId: "COLA_AQUI",
+  appId: "COLA_AQUI"
+};
+let db=null, fbOn=false;
+try{
+  if(firebaseConfig.apiKey && firebaseConfig.apiKey.indexOf("COLA_AQUI")===-1){
+    firebase.initializeApp(firebaseConfig);
+    db=firebase.database(); fbOn=true;
+    document.getElementById('fbStatus').innerText='🟢 Ligado ao Firebase - quick-market-38ae6';
+    document.getElementById('fbStatus').style.background='#dcfce7';
+  } else {
+    document.getElementById('fbStatus').innerText='🟡 Modo Local - Cola o teu firebaseConfig para ligar ao Firebase e ao GitHub';
+    document.getElementById('fbStatus').style.background='#fef9c3';
+  }
+}catch(e){
+  document.getElementById('fbStatus').innerText='🔴 Firebase falhou - Modo Local ativo';
+}
+let cat='Todos', theme='light', selRenda='baixa', selDias=1;
+let catList=[{name:'Todos',ico:'🏠',label:'Todos'},{name:'Ténis',ico:'👟',label:'Ténis'},{name:'Telefones',ico:'📱',label:'Telefone'},{name:'Viaturas',ico:'🚗',label:'Carros'},{name:'Motos',ico:'🏍️',label:'Motos'},{name:'Bicicleta',ico:'🚲',label:'Bicicleta'},{name:'Comida',ico:'🍔',label:'Comida'},{name:'Cabelo',ico:'💇',label:'Cabelo'},{name:'Roupa',ico:'👕',label:'Roupas'},{name:'Cosméticos',ico:'💄',label:'Cosméticos'},{name:'Frutas',ico:'🍎',label:'Frutas'},{name:'Tubérculos',ico:'🥔',label:'Tubérculos'},{name:'Verduras',ico:'🥬',label:'Verduras'},{name:'Aparelhos de Som',ico:'🔊',label:'Som'},{name:'Farmácia',ico:'💊',label:'Farmácia'},{name:'Ferragem',ico:'🔧',label:'Ferragem'},{name:'Bottle Store',ico:'🍾',label:'Bottle Store'},{name:'Tabacaria',ico:'🚬',label:'Tabacaria'},{name:'Salão de Beleza',ico:'💅',label:'Salão'},{name:'Barbearia',ico:'✂️',label:'Barbearia'},{name:'Beleza',ico:'✨',label:'Beleza'},{name:'Acessório',ico:'🎒',label:'Acessório'}];
+let allCats=catList.map(c=>c.name).concat(['Material de Pesca','Casa','Ourivesaria','Eletrónicos','Eletrodomésticos','Móveis','Brinquedos','Desporto','Saúde','Bebés','Animais','Agricultura','Construção','Peças Auto','Computadores','Relógios','Jóias','Bolsas','Reparação de Celulares','Reparação de Eletrodomésticos','Reparação de Viaturas','Vidreira','Estaleiro','Suporte Técnico','Denúncia','Outros']);
+let sellers=JSON.parse(localStorage.getItem('qm_sellers')||'[]');
+let products=JSON.parse(localStorage.getItem('qm_products')||'[{"store":"Loja da Esperança","seller":"João Mabote","title":"Ténis Urbano Preto — Conforto & Estilo","price":1500,"old":2000,"cat":"Ténis","img":"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600","wa":"258840000000","open":true,"paid":true,"approved":true,"blocked":false}]');
+let ads=JSON.parse(localStorage.getItem('qm_ads')||'[{"title":"🎉 5 DIAS GRÁTIS!","video":"https://www.w3schools.com/html/mov_bbb.mp4","type":"whatsapp","number":"258842835675","seconds":15,"expires":"2099-01-01"}]');
+let gridPhotos=[];
+function save(){localStorage.setItem('qm_sellers',JSON.stringify(sellers));localStorage.setItem('qm_products',JSON.stringify(products));localStorage.setItem('qm_ads',JSON.stringify(ads)); if(fbOn){ db.ref('quickmarket/sellers').set(sellers); db.ref('quickmarket/products').set(products); db.ref('quickmarket/ads').set(ads); }}
+function loadFromFirebase(){ if(!fbOn) return; db.ref('quickmarket/sellers').on('value',s=>{ if(s.val()){ sellers=s.val(); save(); renderAdmin(); }}); db.ref('quickmarket/products').on('value',s=>{ if(s.val()){ products=s.val(); save(); render(); }}); }
+function renderCats(){let row=document.getElementById('catRow'); if(!row) return; row.innerHTML=catList.map(c=>'<div class="catItem '+(cat===c.name?'active':'')+'" onclick="setCat(\''+c.name+'\')"><span class="ico">'+c.ico+'</span><span class="txt">'+c.label+'</span></div>').join('')+'<div class="catItem" onclick="showAllCats()"><span class="ico">⋯</span><span class="txt">Outros</span></div>'; let sc=document.getElementById('sCat'); if(sc && sc.options.length<=1){ sc.innerHTML='<option value="">Escolhe categoria</option>'+allCats.map(c=>'<option>'+c+'</option>').join(''); }}
+function showAllCats(){let d=document.getElementById('allCats'); if(d.classList.contains('hidden')){d.classList.remove('hidden'); d.innerHTML=allCats.map(c=>'<button onclick="setCat(\''+c+'\')"> '+c+' </button>').join('');} else d.classList.add('hidden');}
+function setCat(c){cat=c; document.getElementById('allCats').classList.add('hidden'); renderCats(); render();}
+function toggleLogin(){let f=document.getElementById('loginForm'); f.classList.toggle('hidden');}
+function selectRenda(v){selRenda=v; document.getElementById('colBaixa').style.border=v==='baixa'?'3px solid #16a34a':''; document.getElementById('colAlta').style.border=v==='alta'?'3px solid #f97316':''; updatePayTotal();}
+function selectDays(d,el){selDias=d; document.querySelectorAll('.payOpt').forEach(b=>b.classList.remove('active')); if(el) el.classList.add('active'); updatePayTotal();}
+function updatePayTotal(){let prices={1:{baixa:10,alta:15},3:{baixa:30,alta:45},7:{baixa:45,alta:95},14:{baixa:85,alta:190},30:{baixa:180,alta:390}}; let p=prices[selDias]; let total=selRenda==='baixa'?p.baixa:p.alta; let label=selDias===1?'1 Dia':selDias===3?'3 Dias':selDias===7?'1 Semana':selDias===14?'2 Semanas':'1 Mês'; document.getElementById('payTotal').innerText='✅ '+(selRenda==='baixa'?'Baixa / Média':'Alta')+' - '+label+' = '+total+' MTS | ⛪ Domingo Grátis';}
+function copyText(t){if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>alert('Copiado: '+t)); else alert(t);}
+function show(id){['loginBox','sellerBox','adminBox'].forEach(x=>{let e=document.getElementById(x); if(e) e.classList.add('hidden');}); let el=document.getElementById(id); if(el) el.classList.remove('hidden'); window.scrollTo(0,0); checkAdmSetup();}
+function showSection(id){['paySection','termsSection'].forEach(x=>document.getElementById(x).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function hideSections(){['paySection','termsSection'].forEach(x=>document.getElementById(x).classList.add('hidden')); show('loginBox');}
+function testNotif(){alert('🔔 Notificação teste: Novo produto na Quick Market!');}
+function loginClient(){let n=document.getElementById('cName').value.trim(), p=document.getElementById('cPhone').value.trim(); if(n.length<3||p.length<9){alert('Mete nome válido e número válido');return} localStorage.setItem('qm_client',JSON.stringify({name:n,phone:p})); alert('Bem-vindo '+n+'!'); render();}
+function getAdmCreds(){return JSON.parse(localStorage.getItem('qm_adm')||'null');}
+function checkAdmSetup(){let c=getAdmCreds(); let s=document.getElementById('admSetup'); let l=document.getElementById('admLoginBox'); if(!c){ if(s) s.classList.remove('hidden'); if(l) l.classList.add('hidden'); } else { if(s) s.classList.add('hidden'); if(l) l.classList.remove('hidden'); }}
+function saveFirstPin(){let p=document.getElementById('setupPin').value.trim(), t=document.getElementById('setupToken').value.trim(); if(p.length!==12||t.length!==12){alert('PIN e TOKEN 12 dígitos cada!');return} localStorage.setItem('qm_adm',JSON.stringify({pin:p,token:t})); alert('✅ Código ADM guardado! Agora entra com ele. Não mostres a ninguém.'); checkAdmSetup();}
+function adminLogin(){let pin=document.getElementById('adminPin').value.trim(), tok=document.getElementById('adminToken').value.trim(); let c=getAdmCreds(); if(c && pin===c.pin && tok===c.token){document.getElementById('adminPanel').classList.remove('hidden'); document.getElementById('adminMsg').innerText='✅ Bem-vindo ADM!'; document.getElementById('adminMsg').style.color='green'; renderAdmin();} else {document.getElementById('adminMsg').innerText='❌ PIN ou TOKEN errado.';}}
+let admTaps=0,admTimer=null; function secretAdm(){admTaps++; clearTimeout(admTimer); admTimer=setTimeout(()=>{admTaps=0},1500); if(admTaps>=3){admTaps=0; show('adminBox');}}
+function submitSeller(){ if(!document.getElementById('acceptTerms').checked){alert('Tens que aceitar os Termos e Condições Aplicáveis para vender.'); showSection('termsSection'); return} let s={name:document.getElementById('sName').value, seller:document.getElementById('sName').value, store:document.getElementById('sStore').value, phone:document.getElementById('sPhone').value, wa:document.getElementById('sWA').value, alt:document.getElementById('sAlt').value, bi:document.getElementById('sBI').value, hasStore:document.getElementById('sHasStore').value, exactAddr:document.getElementById('sExactAddr').value, bancaType:document.getElementById('sBancaType').value, bancaLocal:document.getElementById('sBancaLocal').value, ave:document.getElementById('sAve').value, num:document.getElementById('sNum').value, bairro:document.getElementById('sBairro').value, cat:document.getElementById('sCat').value, taxa:document.getElementById('sTaxa').value||'10', approved:false, paid:false, freeDays:0}; if(!s.name||!s.store||!s.phone||!s.bi){alert('Preenche nome, loja, telefone e BI');return} sellers.push(s); save(); document.getElementById('sellerMsg').innerText='Enviado! Aceitaste os Termos. Espera aprovação.'; renderAdmin(); alert('✅ Enviado para aprovação!');}
+function submitPay(){let c=document.getElementById('payCode').value.trim(); if(c.length<5){alert('Mete código válido');return} document.getElementById('payMsg').innerText='Código '+c+' enviado. ADM vai confirmar.';}
+function approve(i){sellers[i].approved=true; save(); renderAdmin(); render(); alert('Aprovado!');}
+function rejectSeller(i){if(confirm('Rejeitar?')){sellers.splice(i,1); save(); renderAdmin();}}
+function markPaid(i){sellers[i].paid=true; save(); renderAdmin(); render(); alert('Pagamento confirmado!');}
+function toggleBonusList(){let d=document.getElementById('bonusList'); d.classList.toggle('hidden'); if(!d.classList.contains('hidden')){document.getElementById('bonusRows').innerHTML=sellers.map((s,i)=>'<div><input type="checkbox" class="bonusCheck" data-i="'+i+'" style="width:auto"> <b>'+s.store+'</b> - '+s.name+' | Dias grátis: '+(s.freeDays||0)+'</div>').join('')||'Nenhum vendedor.';}}
+function giveFreeDays(){let days=parseInt(document.getElementById('bonusDays').value||'0'); if(!days){alert('Digita dias');return} let checks=document.querySelectorAll('.bonusCheck:checked'); if(!checks.length){alert('Marca pelo menos 1');return} checks.forEach(c=>{let i=parseInt(c.getAttribute('data-i')); sellers[i].freeDays=(sellers[i].freeDays||0)+days; sellers[i].paid=true;}); save(); document.getElementById('bonusMsg').innerText='✅ Autorizado!'; renderAdmin();}
+function sendBroadcast(){let m=document.getElementById('broadcastMsg').value.trim(); if(!m){alert('Escreve mensagem');return} alert('Enviada para TODOS: '+m); document.getElementById('broadcastMsg').value='';}
+function replyToAdm(){alert('Resposta enviada!');} function replyToAdm2(){alert('Resposta enviada!');}
+function renderAdmin(){let p=document.getElementById('pending'); if(!p) return; p.innerHTML=sellers.map((s,i)=>'<div class="card"><b>Loja: '+s.store+'</b><br>Vendedor: '+s.name+'<br>Tel: '+s.phone+' | WA: '+s.wa+'<br>BI: '+s.bi+'<br>Categoria: '+(s.cat||'')+'<br>Tipo: '+(s.bancaType||s.hasStore||'')+'<br>Endereço: '+(s.exactAddr||'')+'<br>Taxa: '+(s.taxa||'10')+' | Dias grátis: '+(s.freeDays||0)+'<br><button class="btnG" onclick="approve('+i+')">✅ Aprovar</button> <button class="btnR" onclick="rejectSeller('+i+')">❌ Rejeitar</button></div>').join('')||'Nenhum vendedor.'; let pay=document.getElementById('payments'); if(pay) pay.innerHTML=sellers.map((s,i)=>'<div class="card">Loja: <b>'+s.store+'</b><br>Pagou? '+(s.paid?'✅ Sim':'❌ Não')+'<br><button class="btnG" onclick="markPaid('+i+')">💰 Confirmar Pagamento</button></div>').join('')||'Sem vendedores.'; let bl=document.getElementById('blockList'); if(bl) bl.innerHTML=products.map((pr,i)=>'<div class="card">'+pr.title+' - '+pr.store+'<br><button class="btnR" onclick="blockProduct('+i+')">🚫 Bloquear</button> <button class="btnG" onclick="unblockProduct('+i+')">✅ Desbloquear</button></div>').join('')||'Sem produtos.';}
+function blockProduct(i){products[i].blocked=true; save(); render(); renderAdmin();} function unblockProduct(i){products[i].blocked=false; save(); render(); renderAdmin();}
+function render(){let q=(document.getElementById('search')?.value||'').toLowerCase(); let el=document.getElementById('products'); if(!el) return; let list=products.filter(p=>{ if(p.blocked) return false; let mc=(cat==='Todos'||p.cat===cat); let mq=!q||p.title.toLowerCase().includes(q)||p.store.toLowerCase().includes(q); return mc&&mq;}); el.innerHTML=list.map(p=>'<div class="card '+(p.paid?'':'locked')+'"><img src="'+p.img+'" style="width:100%;border-radius:10px"><div class="price" style="color:#16a34a">'+p.price+' MTS '+(p.old?'<span style="color:#111;font-size:14px;text-decoration:line-through">'+p.old+' MTS</span>':'')+'</div><h3>'+p.title+'</h3><p>🏬 Loja: '+p.store+'<br>👤 Vendedor: '+p.seller+'</p><a href="https://wa.me/'+p.wa+'"><button class="btnG" style="width:100%">💬 Falar no WhatsApp</button></a></div>').join('')||'';}
+function updateGridInfo(){let max=parseInt(document.getElementById('photoMode').value||'6'); document.getElementById('gridInfo').innerText=gridPhotos.length+' / '+max+' fotos';}
+function addPhotos(e){let max=parseInt(document.getElementById('photoMode').value||'6'); for(let f of e.target.files){ if(gridPhotos.length>=max) break; let r=new FileReader(); r.onload=function(ev){gridPhotos.push(ev.target.result); updateGridInfo();}; r.readAsDataURL(f);} e.target.value='';}
+function publishPhotos(){if(!gridPhotos.length){alert('Adiciona 1 foto');return} alert('✅ '+gridPhotos.length+' foto(s) publicadas!');}
+let adIndex=0; function showAdBubble(){let b=document.getElementById('adBubble'); if(!b) return; b.style.display='flex';}
+function openAd(){alert('Anúncio - fala no WhatsApp');} function closeAd(){document.getElementById('adModal').style.display='none';} function toggleAdSound(){} function admPublishAd(){let t=document.getElementById('adTitle').value; if(!t){alert('Titulo');return} ads.push({title:t,video:document.getElementById('adVideo').value,number:document.getElementById('adNumber').value,seconds:15,expires:'2099-01-01'}); save(); alert('Anuncio publicado!');}
+renderCats(); selectRenda('baixa'); selectDays(1,null); render(); renderAdmin(); loadFromFirebase(); showAdBubble();
+</script>
+</body>
+  </html>
