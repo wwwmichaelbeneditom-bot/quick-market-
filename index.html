@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quick Market - Mercado Rápido | MBM</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#111"><style>*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(180deg,#fff7ed,#fff,#fef3c7);color:#111;padding-bottom:120px}body[data-theme="verde"]{background:linear-gradient(180deg,#f0fdf4,#fff)}body[data-theme="azul"]{background:linear-gradient(180deg,#eff6ff,#fff)}body[data-theme="ouro"]{background:linear-gradient(180deg,#fffbeb,#fff7cc,#fff)}body[data-theme="escuro"]{background:#0f0f0f;color:#fff}body[data-theme="escuro"] .card{background:#1c1c1c;color:#fff;border-color:#333}body[data-theme="escuro"] input,body[data-theme="escuro"] select,body[data-theme="escuro"] textarea{background:#222;color:#fff;border-color:#444}
+@keyframes shine{0%{background-position:-200% 0}100%{background-position:200% 0}}@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.card{animation:fadeUp .4s ease}
+.topClassic{background:linear-gradient(135deg,#000,#1a1a1a 55%,#c9a227,#000);background-size:200% 200%;animation:shine 4s linear infinite;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:50;border-bottom:4px solid #fbbf24;box-shadow:0 4px 20px #0005}
+.qmTop{font-size:32px;font-weight:900;line-height:1;letter-spacing:1px;text-shadow:0 2px 0 #000}.qmTop span{background:linear-gradient(90deg,#fbbf24,#fff7cc,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.mrTop{font-size:19px;font-weight:900;color:#4ade80;letter-spacing:3px;line-height:1;margin-top:3px;text-shadow:0 1px 0 #000}
+.sealSlogan{display:inline-block;background:linear-gradient(90deg,#fbbf24,#fff7cc,#fbbf24);color:#111;font-weight:900;font-size:11px;padding:5px 12px;border-radius:20px;margin-top:7px;box-shadow:0 2px 8px #0003}
+.themeBtn{position:absolute;top:8px;left:8px;background:#fff;color:#111;border-radius:14px;padding:6px 9px;font-size:11px;font-weight:900;line-height:1.1;text-align:center;cursor:pointer;box-shadow:0 2px 8px #0004;border:2px solid #fbbf24}
+.clientBtn{position:absolute;top:66px;left:8px;background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;border-radius:14px;padding:6px 9px;font-size:11px;font-weight:900;line-height:1.1;text-align:center;cursor:pointer;min-width:66px;box-shadow:0 3px 10px #16a34a66;border:2px solid #fff}
+.card{background:#ffffffee;border:1px solid #fde68a;border-radius:18px;padding:14px;margin:12px;box-shadow:0 6px 18px #0001}input,select,textarea{width:100%;padding:12px;margin:6px 0;border:2px solid #e5e7eb;border-radius:12px;font-size:15px;background:#fff}input:focus,select:focus,textarea:focus{border-color:#fbbf24;outline:none;box-shadow:0 0 0 3px #fbbf2433}button{padding:12px;border:0;border-radius:12px;font-weight:800;cursor:pointer;transition:.15s}button:active{transform:scale(.97)}.btnG{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;box-shadow:0 4px 12px #16a34a44}.btnO{background:linear-gradient(135deg,#f97316,#fb923c);color:#fff;box-shadow:0 4px 12px #f9731644}.btnR{background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff}.btnBlue{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;box-shadow:0 4px 12px #2563eb44}.btnGold{background:linear-gradient(90deg,#c9a227,#fbbf24,#c9a227);color:#111;box-shadow:0 4px 12px #c9a22744}.hidden{display:none!important}.catRow{display:flex;gap:9px;overflow-x:auto;padding:8px 10px}.catItem{min-width:74px;background:#fff;border:2px solid #fde68a;border-radius:16px;padding:9px 4px;text-align:center;cursor:pointer;box-shadow:0 3px 8px #0001}.catItem:active{transform:scale(.95);border-color:#fbbf24}.price{font-size:22px;font-weight:900;color:#16a34a}
+nav{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(180deg,#1a1a1a,#000);display:flex;justify-content:space-around;padding:10px 4px 12px;z-index:20;border-top:3px solid #c9a227;box-shadow:0 -4px 16px #0003}nav button{background:none;color:#fff;font-size:11px;padding:6px;border-radius:10px}nav button:active{background:#c9a227;color:#111}
+#adBubble{position:fixed;right:10px;bottom:175px;width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#f97316,#fb923c);color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px #f9731666;z-index:60;cursor:grab;touch-action:none;animation:floaty 2.5s ease-in-out infinite;border:3px solid #fff}
+#cartBubble{position:fixed;right:10px;bottom:100px;background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;border-radius:30px;padding:12px 16px;font-weight:900;font-size:14px;box-shadow:0 6px 16px #16a34a66;z-index:65;border:3px solid #fff}
+#cartModal{position:fixed;inset:0;background:#0009;z-index:150;display:flex;align-items:center;justify-content:center;padding:12px}
+#cartBox{background:#fff;color:#111;width:100%;max-width:460px;max-height:85vh;overflow-y:auto;border-radius:18px;padding:16px;box-shadow:0 10px 30px #0006}
+body[data-theme="escuro"] #cartBox{background:#1c1c1c;color:#fff}
+.cartItem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #e5e7eb}
+#notifPop{position:fixed;top:0;left:0;right:0;background:#111;color:#fff;padding:12px;text-align:center;font-weight:900;z-index:100;transform:translateY(-100%);transition:.4s;border-bottom:3px solid #c9a227;font-size:13px}#notifPop.show{transform:translateY(0)}
+#admSecret{position:fixed;bottom:72px;right:6px;width:14px;height:14px;border-radius:50%;background:#fff7ed;opacity:.6;z-index:70}
+#pinSecretAdm{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:#dc2626;border:2px solid #fff;opacity:.9;z-index:10;cursor:pointer;box-shadow:0 2px 6px #0004}
+.msgSmall{font-size:13px;padding:10px;margin:6px 0;border:1px solid #fde68a;border-radius:12px;background:#fffbeb;color:#111}.payOpt{margin:4px;background:#f3f4f6;border:2px solid #e5e7eb}
+.sealBox{width:74px;height:74px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:3px solid #fff;box-shadow:0 4px 10px #0003;margin:0 auto}
+</style></head><body data-theme="classico">
+<header class="topClassic" style="position:relative">
+<button class="themeBtn" onclick="cycleTheme()">🌙<br>Mudar<br>Tema</button>
+<button class="clientBtn" id="clientBtnTop" onclick="openClientPopup()">Login<br>Cadastro<br>Cliente</button>
+<div style="position:absolute;top:8px;right:8px;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle,#fff7cc,#c9a227 60%,#8a6d00);border:3px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 4px 12px #0005;animation:floaty 3s ease-in-out infinite"><span style="font-size:6px;font-weight:900;color:#111">🌿 MERCADO RÁPIDO 🌿</span><span style="font-size:16px;font-weight:900;color:#111;line-height:1">MBM ✓</span><span style="font-size:6px;font-weight:900;color:#111">QUICK MARKET</span><span style="font-size:6px;font-weight:900;color:#111">SELO OFICIAL</span></div>
+<div class="qmTop">QUICK <span>MARKET</span></div>
+<div class="mrTop">Mercado Rápido</div>
+<div class="sealSlogan">⭐ Onde Moçambique compra e vende rápido ⭐</div>
+<div style="margin-top:10px"><button onclick="openInstall()" style="background:#fff;color:#111;padding:8px 14px;font-size:13px;border-radius:20px;box-shadow:0 3px 10px #0003">📲 Instalar APP - 1 Clique</button><div id="installMini" class="hidden" style="background:#fff;color:#111;border-radius:12px;padding:10px;margin-top:8px;font-size:12px;box-shadow:0 4px 12px #0002"><b>Instalar para:</b><br><button class="btnG" onclick="doInstall('Android')" style="padding:8px">A - Android</button> <button class="btnBlue" onclick="doInstall('iOS')" style="padding:8px">I - iOS</button> <button style="background:#111;color:#fff;padding:8px" onclick="doInstall('Windows')">W - Windows</button></div></div>
+</header>
+<div id="notifPop" onclick="hideNotif()">Checa lá novidade - <span id="notifText"></span> - Clica para ver</div>
+<div id="clientPopup" class="card hidden"><h2>👤 Cadastro Cliente</h2><input id="cName" placeholder="Nome completo *"><input id="cPhone" placeholder="Telefone 9 dígitos *"><button class="btnBlue" onclick="showSection('termsSection');window._termsRead=true" style="width:100%">📜 ABRIR E LER TERMOS ANTES DE ACEITAR</button><label style="display:block;margin-top:8px"><input type="checkbox" id="acceptTermsClient" style="width:auto"> Li e aceito os <b onclick="showSection('termsSection');window._termsRead=true" style="color:#2563eb;text-decoration:underline;cursor:pointer">Termos e Condições Aplicáveis - Versão Oficial 1.0</b></label><button class="btnG" onclick="loginClient()" style="width:100%">✅ OK - CADASTRAR</button><p id="clientMsg"></p><button onclick="document.getElementById('clientPopup').classList.add('hidden')">Fechar</button></div>
+<div id="loginBox"><div class="card"><h2>🏠 Início</h2><input id="search" placeholder="🔍 Pesquisar..." oninput="render()"><div class="catRow" id="catRow"></div></div><div style="display:flex;justify-content:space-between;align-items:center;padding:0 12px"><h2 style="margin:0">✨ Destaques</h2><span id="syncStatus" style="font-size:11px;font-weight:700;color:#16a34a">● A sincronizar...</span></div><div id="products"></div></div>
+<div id="sellerBox" class="hidden"><div class="card" id="sellerFormCard"><h2>🏪 Vender - Cadastro Vendedor</h2><input id="sName" placeholder="Nome verdadeiro *"><input id="sStore" placeholder="Nome da loja / banca *"><input id="sPhone" placeholder="Telefone *"><input id="sWA" placeholder="WhatsApp"><input id="sBI" placeholder="Nº do BI *"><label><b>📸 Foto BI - Frente *</b></label><input type="file" id="biFront" accept="image/*"><button class="btnBlue" onclick="document.getElementById('biFront').click()" style="width:100%">📸 Tirar / Upload Frente</button><label><b>📸 Foto BI - Verso *</b></label><input type="file" id="biBack" accept="image/*"><button class="btnBlue" onclick="document.getElementById('biBack').click()" style="width:100%">📸 Tirar / Upload Verso</button><select id="sHasStore"><option value="Sim">Tenho loja física - Sim</option><option value="Não">Não tenho loja - Banca / Ambulante</option></select><input id="sExactAddr" placeholder="Endereço exato da loja"><input id="sBancaLocal" placeholder="Local da banca"><input id="sBairro" placeholder="Bairro"><label>O que vendes? *</label><select id="sCat"><option value="">Escolhe categoria</option></select><select id="sTaxa"><option value="10">Baixa / Média Renda - 10 MTS/dia</option><option value="15">Alta Renda - 15 MTS/dia</option></select><button class="btnBlue" onclick="showSection('termsSection');window._termsRead=true" style="width:100%">📜 ABRIR E LER TERMOS ANTES DE ACEITAR</button><label style="display:block;margin-top:8px"><input type="checkbox" id="acceptTerms" style="width:auto"> Li e aceito os <b onclick="showSection('termsSection');window._termsRead=true" style="color:#2563eb;text-decoration:underline;cursor:pointer">Termos e Condições Aplicáveis - Versão Oficial 1.0</b></label><button class="btnG" onclick="submitSeller()" style="width:100%">📩 ENVIAR PARA APROVAÇÃO</button><p id="sellerMsg"></p></div><div id="sellerAlbum" class="card hidden"><h3>📁 Álbum Vendedor - Privado</h3><div id="albumContent"></div><button class="btnR" onclick="deleteMyProducts()" style="width:100%;margin-top:8px">🗑️ Tirar Toda Publicação</button><button class="btnBlue" onclick="document.getElementById('photoInput').click()" style="width:100%;margin-top:6px">🔄 Trocar Fotos</button></div><div class="card"><h3>📦 Publicar Produto</h3><input id="pTitle" placeholder="Nome do produto *"><select id="pCat"><option value="">Tipo do artigo *</option></select><input id="pPrice" type="number" placeholder="Preço em MTS *"><label><b>📸 Fotos</b> - até 6 - Clica na foto para abrir, X para tirar</label><div id="photoGrid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"></div><input type="file" id="photoInput" accept="image/*" multiple style="display:none" onchange="addPhotos(event)"><button class="btnBlue" onclick="document.getElementById('photoInput').click()" style="width:100%">➕ Adicionar Fotos</button><p id="gridInfo">0 / 6 fotos</p><label><b>✍️ Informação do produto *</b></label><textarea id="pDesc" placeholder="Ex: Ténis novo, tamanho 42..." maxlength="150" oninput="countDesc()" rows="3"></textarea><p id="descCount" style="text-align:right;font-size:12px">0 / 150 caracteres</p><button class="btnG" onclick="publishProductCORRECT()" style="width:100%">✅ ENVIAR PARA APROVAÇÃO DO ADM</button><p id="publishMsg"></p></div></div>
+<div id="adminBox" class="hidden"><div style="position:relative"><div id="pinSecretAdm" title="3 cliques para trocar PIN"></div></div><div class="card"><h2>🔐 ADM - MBM</h2><input id="adminPin" type="password" placeholder="PIN ADM - 12 dígitos" maxlength="12"><input id="adminToken" type="password" placeholder="TOKEN - 12 dígitos" maxlength="12"><button onclick="adminLogin()" style="width:100%;background:#111;color:#fff">ENTRAR COMO ADM</button><p id="adminMsg" style="color:red;font-weight:800"></p><div id="changePinBox" class="hidden"><h3>🔑 Trocar PIN</h3><input id="oldPin" placeholder="PIN antigo"><input id="newPin" placeholder="PIN novo - 12 dígitos"><input id="newPin2" placeholder="Confirma PIN novo"><button class="btnG" onclick="changePin()" style="width:100%">✅ OK - Trocar</button><p id="pinChangeMsg"></p><p style="font-size:11px">Depois clica 3x no pontinho vermelho para bloquear de novo.</p></div></div><div id="adminPanel" class="hidden"><div class="card"><h3>🎨 Temas - ADM</h3><button onclick="setTheme('ouro')" style="background:#c9a227;width:100%">👑 TEMA ESPECIAL OURO MBM - Só ADM</button></div><div class="card"><h3>🏅 Selos Oficiais MBM - Embutidos</h3><p style="font-size:12px">Todos MBM ✓, Mercado Rápido. Cada um com sua cor e design. 70px.</p><div style="display:flex;gap:8px;justify-content:space-around;text-align:center;flex-wrap:wrap"><div><div class="sealBox" style="background:radial-gradient(circle,#fff7cc,#c9a227 60%,#8a6d00)"><span style="font-size:6px;font-weight:900">MERCADO RÁPIDO</span><b style="font-size:13px">MBM ✓</b><span style="font-size:7px;font-weight:900">ELITE</span></div><button onclick="openAssign('Elite')">🏅 Atribuir Elite</button></div><div><div class="sealBox" style="background:radial-gradient(circle,#dbeafe,#2563eb 60%,#1e40af);color:#fff"><span style="font-size:6px;font-weight:900">MERCADO RÁPIDO</span><b style="font-size:13px">MBM ✓</b><span style="font-size:7px;font-weight:900">CLIENTE</span></div><button onclick="openAssign('Cliente')">🏅 Atribuir Cliente</button></div><div><div class="sealBox" style="background:radial-gradient(circle,#dcfce7,#16a34a 60%,#14532d);color:#fff"><span style="font-size:6px;font-weight:900">MERCADO RÁPIDO</span><b style="font-size:13px">MBM ✓</b><span style="font-size:7px;font-weight:900">VENDEDOR</span></div><button onclick="openAssign('Vendedor')">🏅 Atribuir Vendedor</button></div><div><div class="sealBox" style="background:radial-gradient(circle,#fef9c3,#eab308 50%,#16a34a 100%)"><span style="font-size:6px;font-weight:900">MERCADO RÁPIDO</span><b style="font-size:13px">MBM ✓</b><span style="font-size:7px;font-weight:900">CERTIFICADO</span></div><button onclick="openAssign('Certificado')">🏅 Atribuir Certificado</button></div></div><div id="assignBox" class="hidden"><p><b>Atribuir para quem?</b></p><button class="btnBlue" onclick="showAssignList('cliente')">👤 Cliente - Ver lista</button> <button class="btnG" onclick="showAssignList('vendedor')">🏪 Vendedor - Ver lista</button><div id="assignList"></div></div></div><div class="card"><h3>⏳ Pendentes - ADM Manda - 1 Clique</h3><div id="pendingList"></div></div><div class="card"><h3>🎫 Códigos Pagamento</h3><div id="payCodesList"></div></div><div class="card"><h3>1️⃣ VENDEDORES</h3><div id="pending"></div></div><div class="card"><h3>2️⃣ PAGAMENTOS</h3><p>M-Pesa 842835675 | E-Mola 872835675 | M.Bim ***457</p><div id="payments"></div></div><div class="card"><h3>📩 MENSAGENS - 2 Partes</h3><textarea id="broadcastMsg" placeholder="Mensagem para todos..." rows="2"></textarea><button class="btnO" onclick="sendBroadcast()" style="width:100%">📢 ENVIAR PARA TODOS</button><select id="msgTo"><option value="">Escolhe vendedor...</option></select><input id="msgIndividual" placeholder="Mensagem individual..."><button class="btnG" onclick="sendIndividual()" style="width:100%">💬 ENVIAR INDIVIDUAL</button><div id="msgList"></div></div><div class="card"><h3>3️⃣ ANÚNCIOS</h3><input type="file" id="adFile" accept="video/*" onchange="uploadAd(event)" style="display:none"><button class="btnO" onclick="document.getElementById('adFile').click()" style="width:100%">📤 SUBIR ANÚNCIO DO TELEFONE</button><select id="adDays"><option value="1">Rodar 24 horas</option><option value="2">Rodar 48 horas</option><option value="3">Rodar 72 horas</option></select><select id="adSecs"><option value="15">15 segundos</option><option value="30" selected>30 segundos</option><option value="45">45 segundos</option></select><div id="adsList"></div></div><div class="card"><h3>5️⃣ 🎁 BÓNUS - Dar Dias Grátis</h3><button class="btnGold" onclick="toggleBonusList()" style="width:100%">📋 Dar Dias Grátis</button><div id="bonusList" class="hidden"><button class="btnG" onclick="setBonusMode('todos')" style="width:100%">🌍 Para Todos</button><button class="btnBlue" onclick="setBonusMode('individual')" style="width:100%;margin-top:6px">👤 Individual - Escolher</button><div id="bonusRows"></div><input id="bonusDays" type="number" placeholder="Dias grátis ex: 3"><button class="btnG" onclick="giveFreeDays()" style="width:100%">✅ AUTORIZAR</button><p id="bonusMsg"></p></div></div></div></div>
+<div id="paySection" class="card hidden"><h3>💰 Como Pagar Taxa</h3><div style="background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;text-align:center;padding:12px;border-radius:14px;font-weight:900;box-shadow:0 4px 12px #16a34a44">⛪ Domingo não se paga taxa</div><div style="display:flex;gap:8px;margin-top:8px"><div class="card" style="flex:1"><b>Baixa</b><p style="font-weight:900;color:#16a34a">10 MTS / dia</p><button class="btnG" onclick="selectRenda('baixa')" style="width:100%">Baixa</button></div><div class="card" style="flex:1"><b>Alta</b><p style="font-weight:900;color:#f97316">15 MTS / dia</p><button class="btnO" onclick="selectRenda('alta')" style="width:100%">Alta</button></div></div><button class="payOpt" onclick="selectDays(1,this)">📅 1 Dia</button><button class="payOpt" onclick="selectDays(3,this)">📅 3 Dias</button><button class="payOpt" onclick="selectDays(7,this)">📅 1 Semana</button><button class="payOpt" onclick="selectDays(14,this)">📅 2 Semanas</button><button class="payOpt" onclick="selectDays(30,this)">📅 1 Mês</button><div id="payTotal" style="background:#f0fdf4;border:2px solid #16a34a;border-radius:14px;padding:12px;font-weight:900;text-align:center">Escolhe renda + dias</div><p><b>M-Pesa:</b> 842835675 <button onclick="copyNum('842835675')">📋 Copiar</button></p><p><b>E-Mola:</b> 872835675 <button onclick="copyNum('872835675')">📋 Copiar</button></p><p><b>M.Bim:</b> ***457 <button onclick="copyNum('357003457')">📋 Copiar</button> | NIB ****5757 | NUIB ****5505</p><label>📩 Cola mensagem:</label><textarea id="confirmMsg" placeholder="Cola aqui a mensagem..."></textarea><label>📸 Screenshot:</label><input type="file" id="proofShot" accept="image/*" onchange="previewShot(event)"><img id="proofPreview" style="width:100%;border-radius:12px;display:none"><label>🎫 Código - Gerado Sozinho:</label><input id="autoCode" readonly placeholder="Vai aparecer sozinho..." style="background:#fffbeb;font-weight:900;color:#b45309"><p id="autoDesc" style="font-size:12px"></p><button class="btnG" onclick="sendAllToADM()" style="width:100%">📩 ENVIAR TUDO PARA ADM</button><p id="payMsg"></p></div>
+<div id="donateSection" class="card hidden"><h3>❤️ Como Doar - Quick Market</h3><p>Doação voluntária, não reembolsável. Obrigado por apoiar a Quick Market.</p><p><b>M-Pesa:</b> 842835675 <button onclick="copyNum('842835675')">📋 Copiar</button></p><p><b>E-Mola:</b> 872835675 <button onclick="copyNum('872835675')">📋 Copiar</button></p><p><b>M-BIM:</b> 357003457 <button onclick="copyNum('357003457')">📋 Copiar</button></p><p><b>NIB:</b> 000100000035700345757</p><p><b>NUIB:</b> 202410000485505</p><button class="btnG" onclick="window.open('https://wa.me/258842835675?text=Quero%20doar%20para%20Quick%20Market','_blank')" style="width:100%">💬 Confirmar Doação no WhatsApp</button></div>
+<div id="termsSection" class="card hidden"><div style="font-size:14px;line-height:1.6"><h2 style="text-align:center">📜 Termos e Condições Aplicáveis - VERSÃO OFICIAL 1.0<br>Quick Market — Mercado Rápido | MBM</h2><p style="text-align:center;font-size:12px;color:#666">Dezembro 2026 | Moçambique | ADM: 842835675</p><p>Ao usar a Quick Market, como <b>Administrador, Vendedor ou Cliente</b>, aceitas estes Termos Oficiais 1.0.</p><h3>1. O que é</h3><p>Mercado Rápido, iniciativa nativa em Moçambique, liga vendedores a clientes. Quick Market <b>não vende os produtos</b>.</p><h3>2. ADM</h3><p>Direitos: Aprovar/rejeitar, bloquear, atribuir selos: Elite, Certificado, Verde, Cliente Fiel, Semana. Dar/retirar dias grátis. Suspender. Mudar preços avisando. Deveres: Respeito, segredo BI, só ADM vê. ADM confirma apenas taxas da Quick Market. Não confirma outros valores entre cliente e vendedor. Domingo grátis.</p><h3>3. Vendedores</h3><p>Nome, telefone, BI frente e verso, endereço verdadeiros. Taxas: Baixa 10/dia, Alta 15/dia. Semana Baixa 45, Alta 95. 2 Semanas Baixa 85, Alta 190. Mês Baixa 180, Alta 390. Domingo não paga. NÃO pode: mentir, roubado, falso, ilegal, armas, drogas, pornografia, foto de outro, insultar, burla, fraude, dolo, má-fé, engano, conta falsa.</p><h3>4. Clientes</h3><p>Direito de ver, perguntar, denunciar burla, defesa, não comprar. Deveres: não insultar, não denúncia falsa, confirmar antes de pagar, guardar provas. Cliente Fiel: 10+ visitas, selo só ADM.</p><h3>5. Pagamentos e Doações</h3><p>M-Pesa 842835675 | E-Mola 872835675 | M.Bim 357003457 | NIB 000100000035700345757 | NUIB 202410000485505. Doações voluntárias, não reembolsáveis.</p><h3>6. Selos - Só ADM</h3><p>Elite, Certificado, Verde, Cliente Fiel, Semana. Só ADM atribui.</p><h3>7. Bloqueio, Defesa e Unidade Policial</h3><p>Direito a ser ouvido. Se burla provada e recusar reparar, pode ser encaminhado à unidade policial, com provas. Quick Market é só mediadora.</p><h3>8. Privacidade</h3><p>BI só ADM vê.</p><p style="text-align:center;font-weight:900">Ao clicar em Aceito, confirmas que leste e aceitas tudo. Obrigado por fazeres parte da Quick Market — Mercado Rápido. 🏬</p></div><button onclick="hideSections()">Fechar</button></div>
+<div id="supportSection" class="card hidden"><h3>🆘 Suporte</h3><p>ADM: 842835675</p><button class="btnG" onclick="window.open('https://wa.me/258842835675','_blank')" style="width:100%">💬 WhatsApp</button><button class="btnBlue" onclick="window.location.href='tel:842835675'" style="width:100%;margin-top:8px">📞 Ligar Suporte</button></div>
+
+<button id="cartBubble" onclick="openCart()">🛒 Carrinho (<span id="cartCount">0</span>)</button>
+<div id="cartModal" class="hidden" onclick="if(event.target.id==='cartModal')closeCart()">
+  <div id="cartBox">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 style="margin:0">🛒 Meu Carrinho</h3>
+      <button class="btnR" onclick="closeCart()" style="padding:6px 10px">✖</button>
+    </div>
+    <div id="cartItems" style="margin-top:10px"></div>
+    <div id="cartTotal" style="font-size:18px;font-weight:900;color:#16a34a;margin:12px 0">Total: 0 MTS</div>
+    <button class="btnG" onclick="checkoutCart()" style="width:100%">✅ Finalizar Pedido no WhatsApp</button>
+    <button class="btnR" onclick="clearCart()" style="width:100%;margin-top:8px">🗑️ Limpar Carrinho</button>
+  </div>
+</div>
+
+<div id="adBubble">📢</div><div id="adModal" class="hidden" style="position:fixed;inset:0;background:#000;z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center"><video id="adVideo" controls playsinline style="width:100%;max-height:80vh" src=""></video><button class="btnR" onclick="closeAdModal()" style="width:90%;margin-top:10px">❌ FECHAR - CORTA SOM</button></div><div id="admSecret"></div>
+<nav><button onclick="showNav('home')">🏠<br>Início</button><button onclick="showNav('seller')">🏪<br>Vender</button><button onclick="showNav('pay')">💰<br>Pagar</button><button onclick="showNav('donate')">❤️<br>Doar</button><button onclick="showNav('terms')">📜<br>Termos</button><button onclick="showNav('support')">🆘<br>Suporte</button></nav>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{})}</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,collection,addDoc,onSnapshot,doc,updateDoc,deleteDoc,query,orderBy} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig={apiKey:"AIzaSyBhH3QZ2qQYB830NXYCeNENV4EQUGNpbd0",authDomain:"quick-market-38ae6.firebaseapp.com",projectId:"quick-market-38ae6",storageBucket:"quick-market-38ae6.firebasestorage.app"};
+let db=null;
+try{
+  let app=initializeApp(firebaseConfig);
+  db=getFirestore(app);
+  window.db=db;
+  window._fs={addDoc,collection,onSnapshot,doc,updateDoc,deleteDoc,query,orderBy};
+}catch(e){
+  window.db=null;
+}
+
+function safeLoad(key,fallback){try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback))}catch(e){return fallback}}
+
+let products=safeLoad('qm_products',[]);
+let sellers=safeLoad('qm_sellers',[]);
+let clients=safeLoad('qm_clients',[]);
+let payments=safeLoad('qm_payments',[]);
+let msgs=safeLoad('qm_msgs',[]);
+let likes=safeLoad('qm_likes',{});
+let cart=safeLoad('qm_cart',[]);
+
+let photos=[];let selRenda=null,selDays=0,selCat='';let admClicks=0,lastClick=0,pinClicks=0,pinLast=0,admLogged=false,pinUnlocked=false,bonusMode='todos',currentSeal='';
+let ADM_PIN=localStorage.getItem('qm_adm_pin')||'842835675123';let ADM_TOKEN='872835675123';
+const cats=[["🍔","Comida"],["👕","Roupa"],["📱","Celular"],["💻","Informática"],["🏠","Casa"],["🚗","Carros"],["💊","Saúde"],["⚽","Desporto"],["💄","Beleza"],["📚","Escola"],["🧸","Brinquedos"],["🔧","Outros"]];
+
+function saveAll(){
+  try{localStorage.setItem('qm_products',JSON.stringify(products))}catch(e){}
+  try{localStorage.setItem('qm_sellers',JSON.stringify(sellers))}catch(e){}
+  try{localStorage.setItem('qm_clients',JSON.stringify(clients))}catch(e){}
+  try{localStorage.setItem('qm_payments',JSON.stringify(payments))}catch(e){}
+  try{localStorage.setItem('qm_msgs',JSON.stringify(msgs))}catch(e){}
+  try{localStorage.setItem('qm_likes',JSON.stringify(likes))}catch(e){}
+  try{localStorage.setItem('qm_cart',JSON.stringify(cart))}catch(e){}
+}
+
+function initFirestoreSync(){
+  const statusEl=document.getElementById('syncStatus');
+  if(!db){
+    if(statusEl)statusEl.innerText='● Modo offline';
+    return;
+  }
+  try{
+    const q=query(collection(db,"products"),orderBy("createdAt","desc"));
+    onSnapshot(q,(snapshot)=>{
+      const cloudList=[];
+      snapshot.forEach((docSnap)=>{
+        cloudList.push({docId:docSnap.id,...docSnap.data()});
+      });
+      products=cloudList;
+      saveAll();
+      render();
+      renderAdmin();
+      if(statusEl)statusEl.innerText='● Online ('+cloudList.filter(p=>p.status!=='pendente'&&p.status!=='bloqueado').length+')';
+    },(err)=>{
+      if(statusEl)statusEl.innerText='● Modo local';
+    });
+  }catch(e){
+    if(statusEl)statusEl.innerText='● Modo local';
+  }
+}
+
+function fillCats(){
+  let h='';cats.forEach(c=>h+=`<div class="catItem" onclick="filterCat('${c[1]}')"><div style="font-size:26px">${c[0]}</div><div style="font-size:11px;font-weight:700">${c[1]}</div></div>`);
+  document.getElementById('catRow').innerHTML=h;
+  let o='<option value="">Escolhe categoria</option>';cats.forEach(c=>o+=`<option>${c[1]}</option>`);
+  document.getElementById('sCat').innerHTML=o;
+  document.getElementById('pCat').innerHTML='<option value="">Tipo do artigo *</option>'+cats.map(c=>`<option>${c[1]}</option>`).join('');
+}
+
+function filterCat(c){selCat=selCat===c?'':c;render()}
+
+function render(){
+  try{
+    let q=(document.getElementById('search').value||'').toLowerCase();
+    let list=products.filter(p=>p.status!=='pendente'&&p.status!=='bloqueado');
+    if(selCat)list=list.filter(p=>p.cat===selCat);
+    if(q)list=list.filter(p=>((p.title||'')+' '+(p.desc||'')).toLowerCase().includes(q));
+    let h='';
+    if(!list.length)h='<div class="card">✨ Nenhum produto aprovado ainda. Seja o primeiro a publicar!</div>';
+    list.forEach((p,idx)=>{
+      let id=p.docId||p.id||(idx+1);
+      let lk=likes[p.title]||0;
+      let img=(Array.isArray(p.photos)&&p.photos[0])||p.photo||'';
+      let ph=(p.phone||'842835675').toString().replace(/\D/g,'');
+      let safeTitle=(p.title||'Produto').replace(/'/g,"\\'");
+      let priceNum=Number(p.price)||0;
+      h+=`<div class="card">
+        <b>${p.title||''}</b> <span style="background:#fef08a;color:#111;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:800">${p.cat||''}</span>
+        ${img?`<img src="${img}" onerror="this.style.display='none'" style="width:100%;max-height:280px;object-fit:cover;border-radius:14px;margin-top:10px;box-shadow:0 4px 12px #0002">`:''}
+        <p>${p.desc||''}</p>
+        <div class="price">${priceNum} MTS</div>
+        <button class="btnGold" onclick="addToCart('${id}','${safeTitle}',${priceNum},'${ph}')" style="width:100%;margin-top:8px">🛒 Adicionar ao Carrinho</button>
+        <div style="margin-top:8px">
+          <button class="btnG" onclick="likeProd('${safeTitle}')">❤️ Like (${lk})</button>
+          <button class="btnO" onclick="alert('Denunciar enviado ao ADM')">🚩 Denunciar</button>
+        </div>
+        <br>
+        <button class="btnG" onclick="window.open('https://wa.me/258${ph}','_blank')">💬 WhatsApp</button>
+        <button class="btnBlue" onclick="window.location.href='tel:${ph}'">📞 Chamada</button>
+        <button onclick="window.location.href='sms:${ph}'">✉️ SMS</button>
+      </div>`;
+    });
+    document.getElementById('products').innerHTML=h;
+  }catch(e){
+    document.getElementById('products').innerHTML='<div class="card">Início carregado. Sem produtos ainda.</div>';
+  }
+}
+
+function addToCart(id,title,price,phone){
+  let item=cart.find(x=>String(x.id)===String(id)&&x.title===title);
+  if(item){item.qty+=1}else{cart.push({id,title,price:Number(price)||0,phone:phone||'842835675',qty:1})}
+  saveAll();updateCartBadge();alert('Adicionado ao carrinho: '+title);
+}
+function updateCartBadge(){
+  let totalQty=cart.reduce((s,i)=>s+(i.qty||1),0);
+  document.getElementById('cartCount').innerText=totalQty;
+}
+function openCart(){renderCart();document.getElementById('cartModal').classList.remove('hidden')}
+function closeCart(){document.getElementById('cartModal').classList.add('hidden')}
+function changeCartQty(idx,delta){
+  if(!cart[idx])return;
+  cart[idx].qty=(cart[idx].qty||1)+delta;
+  if(cart[idx].qty<=0)cart.splice(idx,1);
+  saveAll();updateCartBadge();renderCart();
+}
+function clearCart(){cart=[];saveAll();updateCartBadge();renderCart()}
+function renderCart(){
+  let box=document.getElementById('cartItems');
+  if(!cart.length){
+    box.innerHTML='<p>O seu carrinho está vazio.</p>';
+    document.getElementById('cartTotal').innerText='Total: 0 MTS';
+    return;
+  }
+  let total=0;
+  box.innerHTML=cart.map((item,i)=>{
+    let sub=(Number(item.price)||0)*(item.qty||1);
+    total+=sub;
+    return `<div class="cartItem">
+      <div><b>${item.title}</b><br><small>${item.price} MTS x ${item.qty} = <b>${sub} MTS</b></small></div>
+      <div>
+        <button onclick="changeCartQty(${i},-1)" style="padding:4px 9px">-</button>
+        <button onclick="changeCartQty(${i},1)" style="padding:4px 9px">+</button>
+        <button class="btnR" onclick="changeCartQty(${i},-999)" style="padding:4px 8px">X</button>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('cartTotal').innerText='Total: '+total+' MTS';
+}
+function checkoutCart(){
+  if(!cart.length){alert('Carrinho vazio!');return}
+  let total=cart.reduce((s,i)=>s+(Number(i.price)||0)*(i.qty||1),0);
+  let linhas=cart.map(i=>`- ${i.title} (${i.qty}x) = ${(Number(i.price)||0)*(i.qty||1)} MTS`).join('%0A');
+  let targetPhone=cart[0].phone||'842835675';
+  let msg=`Olá! Quero fazer este pedido no Quick Market:%0A${linhas}%0ATotal: ${total} MTS`;
+  window.open(`https://wa.me/258${targetPhone}?text=${msg}`,'_blank');
+}
+
+function likeProd(t){likes[t]=(likes[t]||0)+1;saveAll();render()}
+function deleteMyProducts(){if(confirm('Tirar TODAS as tuas publicações locais?')){products=[];saveAll();render();renderAdmin();alert('Publicações tiradas')}}
+function showNav(n){['loginBox','sellerBox','paySection','donateSection','termsSection','supportSection'].forEach(id=>document.getElementById(id).classList.add('hidden'));if(n==='home')document.getElementById('loginBox').classList.remove('hidden');if(n==='seller')document.getElementById('sellerBox').classList.remove('hidden');if(n==='pay')document.getElementById('paySection').classList.remove('hidden');if(n==='donate')document.getElementById('donateSection').classList.remove('hidden');if(n==='terms')document.getElementById('termsSection').classList.remove('hidden');if(n==='support')document.getElementById('supportSection').classList.remove('hidden')}
+function showSection(id){document.getElementById(id).classList.remove('hidden');window.scrollTo(0,document.getElementById(id).offsetTop-80)}
+function hideSections(){['termsSection','supportSection','paySection','donateSection'].forEach(id=>document.getElementById(id).classList.add('hidden'))}
+function hideNotif(){document.getElementById('notifPop').classList.remove('show')}
+function openClientPopup(){document.getElementById('clientPopup').classList.remove('hidden');window.scrollTo(0,0)}
+function loginClient(){if(!document.getElementById('acceptTermsClient').checked||!window._termsRead){document.getElementById('clientMsg').innerText='Abre e lê os Termos e aceita antes de cadastrar';return}let n=document.getElementById('cName').value.trim(),p=document.getElementById('cPhone').value.trim().replace(/\D/g,'');if(!n||n.split(' ').length<2){document.getElementById('clientMsg').innerText='Escreve nome completo';return}if(p.length!==9){document.getElementById('clientMsg').innerText='Número tem que ter 9 dígitos, válido';return}clients.push({name:n,phone:p});try{localStorage.setItem('qm_client',JSON.stringify({name:n,phone:p}))}catch(e){}saveAll();document.getElementById('clientMsg').innerText='✅ Cadastrado!';document.getElementById('clientPopup').classList.add('hidden');let b=document.getElementById('clientBtnTop');b.innerHTML='✅<br>Cadastrado';b.style.background='#16a34a'}
+function submitSeller(){if(!document.getElementById('acceptTerms').checked||!window._termsRead){alert('Abre e lê os Termos e aceita antes de cadastrar');return}let s={name:document.getElementById('sName').value,store:document.getElementById('sStore').value,phone:document.getElementById('sPhone').value,wa:document.getElementById('sWA').value,bi:document.getElementById('sBI').value,hasStore:document.getElementById('sHasStore').value,addr:document.getElementById('sExactAddr').value,banca:document.getElementById('sBancaLocal').value,bairro:document.getElementById('sBairro').value,cat:document.getElementById('sCat').value,taxa:document.getElementById('sTaxa').value,status:'pendente',createdAt:Date.now()};if(!s.name||!s.store||!s.phone||!s.bi||!s.cat){document.getElementById('sellerMsg').innerText='Preenche todos os *';return}sellers.push(s);saveAll();document.getElementById('sellerFormCard').classList.add('hidden');document.getElementById('sellerAlbum').classList.remove('hidden');document.getElementById('albumContent').innerHTML=`<div style="border:2px solid #c9a227;border-radius:14px;padding:12px;text-align:center"><b>📁 ${s.store}</b><br>${s.name} - ${s.phone}<br><span style="background:#fef08a;color:#111;padding:5px 10px;border-radius:10px;font-weight:900">⏳ À espera da aprovação</span></div>`;renderAdmin()}
+function countDesc(){document.getElementById('descCount').innerText=document.getElementById('pDesc').value.length+' / 150 caracteres'}
+function addPhotos(e){
+  let files=[...e.target.files].slice(0,6-photos.length);
+  files.forEach(f=>{
+    let r=new FileReader();
+    r.onload=ev=>{
+      let img=new Image();
+      img.onload=()=>{
+        let c=document.createElement('canvas');
+        let max=420;
+        let w=img.width,h=img.height;
+        if(w>max){h=h*max/w;w=max}
+        c.width=w;c.height=h;
+        c.getContext('2d').drawImage(img,0,0,w,h);
+        photos.push(c.toDataURL('image/jpeg',0.5));
+        drawPhotos();
+      };
+      img.src=ev.target.result;
+    };
+    r.readAsDataURL(f);
+  });
+  e.target.value='';
+}
+function drawPhotos(){document.getElementById('photoGrid').innerHTML=photos.map((p,i)=>`<div style="position:relative"><img src="${p}" style="width:100%;height:84px;object-fit:cover;border-radius:12px"><button onclick="photos.splice(${i},1);drawPhotos()" style="position:absolute;top:2px;right:2px;background:red;color:#fff;padding:2px 7px">X</button></div>`).join('');document.getElementById('gridInfo').innerText=photos.length+' / 6 fotos'}
+
+async function publishProductCORRECT(){
+  let t=document.getElementById('pTitle').value.trim(),c=document.getElementById('pCat').value,pr=document.getElementById('pPrice').value,d=document.getElementById('pDesc').value.trim();
+  if(!t||!c||!pr||!d){document.getElementById('publishMsg').innerText='Preenche tudo *';return}
+  if(photos.length===0){document.getElementById('publishMsg').innerText='Adiciona pelo menos 1 foto';return}
+  document.getElementById('publishMsg').innerText='⏳ A enviar...';
+  let p={id:Date.now(),title:t,cat:c,price:Number(pr)||0,desc:d,photo:photos[0],photos:[...photos],phone:document.getElementById('sPhone').value||document.getElementById('sWA').value||'842835675',status:'pendente',seller:'Vendedor',createdAt:Date.now()};
+  let savedCloud=false;
+  try{
+    if(db){
+      await addDoc(collection(db,"products"),p);
+      savedCloud=true;
+    }
+  }catch(e){
+    savedCloud=false;
+  }
+  if(!savedCloud){
+    products.unshift(p);
+    saveAll();
+    renderAdmin();
+  }
+  photos=[];drawPhotos();
+  document.getElementById('pTitle').value='';document.getElementById('pPrice').value='';document.getElementById('pDesc').value='';countDesc();
+  document.getElementById('publishMsg').innerText=savedCloud?'✅ Enviado para aprovação do ADM (Online).':'✅ Guardado localmente para aprovação do ADM.';
+}
+
+function adminLogin(){let pin=document.getElementById('adminPin').value,tk=document.getElementById('adminToken').value;if(pin.length!==12||tk.length!==12){document.getElementById('adminMsg').innerText='PIN e TOKEN têm que ter 12 dígitos';return}if(pin===ADM_PIN&&tk===ADM_TOKEN){admLogged=true;document.getElementById('adminPanel').classList.remove('hidden');document.getElementById('adminMsg').innerText='✅ Bem-vindo ADM MBM';renderAdmin()}else document.getElementById('adminMsg').innerText='❌ PIN ou TOKEN errado'}
+function changePin(){let o=document.getElementById('oldPin').value,n=document.getElementById('newPin').value,n2=document.getElementById('newPin2').value;if(o!==ADM_PIN){document.getElementById('pinChangeMsg').innerText='PIN antigo errado';return}if(n.length!==12||n!==n2){document.getElementById('pinChangeMsg').innerText='Novo PIN tem que ter 12 dígitos e confirmar igual';return}ADM_PIN=n;try{localStorage.setItem('qm_adm_pin',n)}catch(e){}document.getElementById('pinChangeMsg').innerText='✅ PIN trocado! Clica 3x no pontinho vermelho para bloquear de novo.'}
+
+function renderAdmin(){
+  try{
+    let pend=products.filter(p=>p.status==='pendente');
+    document.getElementById('pendingList').innerHTML=pend.length?pend.map((p)=>{
+      let key=p.docId||p.title||'';
+      let safeKey=key.replace(/'/g,"\\'");
+      let isDoc=p.docId?'true':'false';
+      return `<div class="msgSmall"><b>${p.title}</b> - ${p.price} MTS<br>
+        <button class="btnG" onclick="updateProdStatus('${safeKey}',${isDoc},'aprovado')">✅ APROVAR</button>
+        <button class="btnR" onclick="removeProdAdm('${safeKey}',${isDoc})">❌ Rejeitar</button>
+        <button class="btnR" onclick="updateProdStatus('${safeKey}',${isDoc},'bloqueado')">🚫 BLOQUEAR - FALSO</button>
+        <button style="background:#111;color:#fff" onclick="removeProdAdm('${safeKey}',${isDoc},true)">🗑️ APAGAR DEFINITIVO</button>
+      </div>`;
+    }).join(''):'Nenhum pendente';
+    document.getElementById('pending').innerHTML=sellers.length?sellers.map((s,i)=>`<div class="msgSmall"><b>${s.store}</b> - ${s.name} - ${s.phone}<br><button class="btnG" onclick="approveSeller(${i})">✅ Aprovar</button> <button class="btnR" onclick="rejectSeller(${i})">❌ Rejeitar</button></div>`).join(''):'Nenhum vendedor';
+    document.getElementById('payments').innerHTML=payments.length?payments.map((x,i)=>`<div class="msgSmall">${x.code} - ${x.renda} - ${x.days} dias - ${x.total} MTS<br><button class="btnG" onclick="approvePay(${i})">✅ Confirmar</button></div>`).join(''):'Nenhum pagamento';
+    document.getElementById('payCodesList').innerHTML=payments.length?payments.map(x=>`<div class="msgSmall">🎫 ${x.code} - ${x.total} MTS</div>`).join(''):'Sem códigos';
+    document.getElementById('msgList').innerHTML=msgs.map(m=>`<div class="msgSmall">${m.text}</div>`).join('');
+    let mo=document.getElementById('msgTo');if(mo)mo.innerHTML='<option value="">Escolhe vendedor...</option>'+sellers.map(s=>`<option>${s.store}</option>`).join('');
+  }catch(e){}
+}
+
+async function updateProdStatus(key,isDoc,newStatus){
+  if(isDoc&&db){
+    try{
+      await updateDoc(doc(db,"products",key),{status:newStatus});
+      if(newStatus==='bloqueado')alert('Bloqueado - Falso');
+      return;
+    }catch(e){}
+  }
+  let p=products.find(x=>(x.docId||x.title)===key);
+  if(p)p.status=newStatus;
+  saveAll();render();renderAdmin();
+  if(newStatus==='bloqueado')alert('Bloqueado - Falso');
+}
+
+async function removeProdAdm(key,isDoc,askConfirm=false){
+  if(askConfirm&&!confirm('Apagar DEFINITIVO este produto?'))return;
+  if(isDoc&&db){
+    try{
+      await deleteDoc(doc(db,"products",key));
+      return;
+    }catch(e){}
+  }
+  products=products.filter(x=>(x.docId||x.title)!==key);
+  saveAll();render();renderAdmin();
+}
+
+function approveSeller(i){sellers[i].status='aprovado';saveAll();renderAdmin();let a=document.getElementById('albumContent');if(a)a.innerHTML=`<div style="border:2px solid #16a34a;border-radius:14px;padding:12px;text-align:center"><b>📁 ${sellers[i].store}</b><br><span style="background:#bbf7d0;color:#111;padding:5px 10px;border-radius:10px;font-weight:900">✅ Aprovado e Publicado</span></div>`;alert('Vendedor aprovado')}
+function rejectSeller(i){sellers.splice(i,1);saveAll();renderAdmin()}
+function approvePay(i){payments[i].status='confirmado';saveAll();renderAdmin();alert('Pagamento confirmado')}
+function openAssign(seal){currentSeal=seal;document.getElementById('assignBox').classList.remove('hidden')}
+function showAssignList(t){let list=t==='cliente'?clients:sellers;document.getElementById('assignList').innerHTML=list.length?list.map((x)=>`<div class="msgSmall">${x.name||x.store} - ${x.phone} <button class="btnG" onclick="alert('Selo ${currentSeal} MBM atribuído')">🏅 Atribuir ${currentSeal}</button></div>`).join(''):'Nenhum cadastrado ainda'}
+function sendBroadcast(){let t=document.getElementById('broadcastMsg').value.trim();if(!t)return;msgs.push({text:'📢 Para Todos: '+t});saveAll();renderAdmin();alert('Enviado para todos');document.getElementById('broadcastMsg').value=''}
+function sendIndividual(){let to=document.getElementById('msgTo').value,t=document.getElementById('msgIndividual').value.trim();if(!to||!t)return;msgs.push({text:'💬 Para '+to+': '+t});saveAll();renderAdmin();alert('Enviado individual');document.getElementById('msgIndividual').value=''}
+function uploadAd(e){let f=e.target.files[0];if(!f)return;let secs=document.getElementById('adSecs').value,days=document.getElementById('adDays').value;document.getElementById('adsList').innerHTML+=`<div class="msgSmall">📢 Anúncio: ${f.name} - ${secs}s - Roda ${days*24}h</div>`;let v=document.getElementById('adVideo');if(v){v.src=URL.createObjectURL(f);v.muted=true}alert('Anúncio subido! Vai rodar '+days*24+'h')}
+function toggleBonusList(){document.getElementById('bonusList').classList.toggle('hidden')}
+function setBonusMode(m){bonusMode=m;let br=document.getElementById('bonusRows');if(m==='todos'){br.innerHTML='<p>🌍 Vai dar para TODOS os vendedores</p>'}else{br.innerHTML=sellers.map((s,i)=>`<label><input type="checkbox" class="bonusChk" value="${i}" style="width:auto"> ${s.store} - ${s.name}</label><br>`).join('')||'Nenhum vendedor'}}
+function giveFreeDays(){let d=document.getElementById('bonusDays').value;if(bonusMode==='todos'){document.getElementById('bonusMsg').innerText='✅ '+d+' dias grátis para TODOS autorizados'}else{let sel=document.querySelectorAll('.bonusChk:checked').length;document.getElementById('bonusMsg').innerText='✅ '+d+' dias grátis para '+sel+' vendedor(es) selecionado(s)'}}
+function selectRenda(r){selRenda=r;calcPay()}
+function selectDays(d,el){selDays=d;document.querySelectorAll('.payOpt').forEach(b=>b.style.background='#eee');if(el)el.style.background='#bbf7d0';calcPay()}
+function calcPay(){if(!selRenda||!selDays)return;let per=selRenda==='baixa'?10:15;let total=per*selDays;if(selDays===7)total=selRenda==='baixa'?45:95;if(selDays===14)total=selRenda==='baixa'?85:190;if(selDays===30)total=selRenda==='baixa'?180:390;let code='QM-'+Math.floor(1000+Math.random()*9000)+'-'+Date.now().toString().slice(-4);document.getElementById('payTotal').innerText='Total: '+total+' MTS | '+selRenda+' | '+selDays+' dias | Domingo grátis';document.getElementById('autoCode').value=code;document.getElementById('autoDesc').innerText='Código gerado sozinho. Guarda.';window._payTotal=total;window._payCode=code}
+function copyNum(n){if(navigator.clipboard)navigator.clipboard.writeText(n).catch(()=>{});alert('Copiado: '+n)}
+function previewShot(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=ev=>{let im=document.getElementById('proofPreview');im.src=ev.target.result;im.style.display='block'};r.readAsDataURL(f)}
+function sendAllToADM(){let conf=document.getElementById('confirmMsg').value.trim();if(!selRenda||!selDays||!conf){document.getElementById('payMsg').innerText='Escolhe renda, dias e cola mensagem';return}payments.push({code:window._payCode||'QM-0000',renda:selRenda,days:selDays,total:window._payTotal||0,msg:conf,status:'pendente'});saveAll();renderAdmin();document.getElementById('payMsg').innerText='✅ Enviado para ADM. Código: '+(window._payCode||'')}
+function setTheme(t){document.body.setAttribute('data-theme',t);try{localStorage.setItem('qm_theme',t)}catch(e){}}
+function cycleTheme(){let themes=['classico','verde','azul','escuro'];let cur=document.body.getAttribute('data-theme');let idx=themes.indexOf(cur);let nxt=themes[(idx+1)%themes.length];setTheme(nxt)}
+let deferredPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
+function openInstall(){if(deferredPrompt){deferredPrompt.prompt()}else{document.getElementById('installMini').classList.toggle('hidden')}}
+function doInstall(t){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(r=>{if(r.outcome==='accepted')alert('Instalado para '+t+'!');deferredPrompt=null})}else{alert('Se não abriu, vai no menu do navegador > Adicionar à tela inicial > Instalar. Suporta '+t)}}
+function closeAdModal(){let v=document.getElementById('adVideo');v.pause();v.muted=true;v.removeAttribute('src');v.load();let m=document.getElementById('adModal');m.style.display='none';m.classList.add('hidden')}
+
+Object.assign(window,{
+  cycleTheme,openInstall,doInstall,openClientPopup,showSection,loginClient,filterCat,render,
+  likeProd,deleteMyProducts,showNav,hideSections,hideNotif,submitSeller,countDesc,addPhotos,
+  publishProductCORRECT,adminLogin,changePin,setTheme,openAssign,showAssignList,
+  updateProdStatus,removeProdAdm,approveSeller,
+  rejectSeller,approvePay,sendBroadcast,sendIndividual,uploadAd,toggleBonusList,setBonusMode,
+  giveFreeDays,selectRenda,selectDays,copyNum,previewShot,sendAllToADM,closeAdModal,
+  addToCart,openCart,closeCart,changeCartQty,clearCart,checkoutCart
+});
+
+document.getElementById('admSecret').addEventListener('click',()=>{let now=Date.now();if(now-lastClick>800)admClicks=0;admClicks++;lastClick=now;if(admClicks>=3){document.getElementById('adminBox').classList.remove('hidden');window.scrollTo(0,document.getElementById('adminBox').offsetTop-80);admClicks=0}});
+document.getElementById('pinSecretAdm').addEventListener('click',()=>{if(!admLogged){alert('Primeiro faz login como ADM');return}let now=Date.now();if(now-pinLast>800)pinClicks=0;pinClicks++;pinLast=now;if(pinClicks>=3){if(!pinUnlocked){pinUnlocked=true;document.getElementById('changePinBox').classList.remove('hidden');alert('Pontinho desbloqueado - Podes trocar PIN')}else{pinUnlocked=false;document.getElementById('changePinBox').classList.add('hidden');alert('Pontinho bloqueado de novo')}pinClicks=0}});
+(function(){let b=document.getElementById('adBubble'),drag=false,sx=0,sy=0,ox=0,oy=0,adClicks=0,adLast=0;function start(e){drag=true;let t=e.touches?e.touches[0]:e;sx=t.clientX;sy=t.clientY;let r=b.getBoundingClientRect();ox=r.left;oy=r.top}function move(e){if(!drag)return;e.preventDefault();let t=e.touches?e.touches[0]:e;b.style.left=(ox+t.clientX-sx)+'px';b.style.top=(oy+t.clientY-sy)+'px';b.style.right='auto';b.style.bottom='auto'}function end(){drag=false}b.addEventListener('mousedown',start);b.addEventListener('touchstart',start,{passive:false});document.addEventListener('mousemove',move);document.addEventListener('touchmove',move,{passive:false});document.addEventListener('mouseup',end);document.addEventListener('touchend',end);b.addEventListener('click',()=>{let now=Date.now();if(now-adLast>600)adClicks=0;adClicks++;adLast=now;if(adClicks>=2){adClicks=0;let v=document.getElementById('adVideo');let m=document.getElementById('adModal');m.classList.remove('hidden');m.style.display='flex';v.muted=false;v.play().catch(()=>{})}})})();
+
+fillCats();render();renderAdmin();updateCartBadge();initFirestoreSync();
+let savedTheme=localStorage.getItem('qm_theme');if(savedTheme)setTheme(savedTheme);
+let savedClient=localStorage.getItem('qm_client');if(savedClient){let b=document.getElementById('clientBtnTop');b.innerHTML='✅<br>Cadastrado';}
+</script>
+</body></html>
