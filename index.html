@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quick Market - Mercado Rápido | MBM</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Quick Market">
+<link rel="apple-touch-icon" href="./logo.jpg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(180deg,#fff7ed,#fff,#fef3c7);color:#111;padding-top:162px;padding-bottom:130px;transition:background .35s ease,color .25s ease}
+body[data-theme="verde"]{background:linear-gradient(180deg,#f0fdf4,#fff)}
+body[data-theme="azul"]{background:linear-gradient(180deg,#eff6ff,#fff)}
+body[data-theme="ouro"]{background:linear-gradient(180deg,#fffbeb,#fff7cc,#fff)}
+body[data-theme="escuro"]{background:#0d0f14;color:#f3f4f6}
+body[data-theme="escuro"] .card,body[data-theme="escuro"] #cartBox,body[data-theme="escuro"] .admBlock{background:#181c24;color:#f3f4f6;border-color:#2d3545}
+body[data-theme="escuro"] input,body[data-theme="escuro"] select,body[data-theme="escuro"] textarea{background:#222834;color:#f9fafb;border-color:#3b4456}
+body[data-theme="ouro-preto"]{background:radial-gradient(circle at top,#2b2106,#0b0b0c 62%);color:#fef3c7}
+body[data-theme="ouro-preto"] .card,body[data-theme="ouro-preto"] #cartBox,body[data-theme="ouro-preto"] .admBlock{background:#151209;color:#fef3c7;border-color:#c9a227;box-shadow:0 8px 22px #0009}
+body[data-theme="ouro-preto"] input,body[data-theme="ouro-preto"] select,body[data-theme="ouro-preto"] textarea{background:#1f1a0d;color:#fde68a;border-color:#8a6d00}
+body[data-theme="cativante"]{background:linear-gradient(155deg,#ffedd5 0%,#fce7f3 48%,#fef9c3 100%);color:#18181b}
+body[data-theme="cativante"] .card,body[data-theme="cativante"] #cartBox,body[data-theme="cativante"] .admBlock{background:#ffffffea;color:#18181b;border-color:#fb7185;box-shadow:0 8px 22px #f43f5e1c}
+body[data-theme="cativante"] input,body[data-theme="cativante"] select,body[data-theme="cativante"] textarea{background:#fff;color:#18181b;border-color:#fda4af}
+
+@keyframes shine{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.card,.admBlock{animation:fadeUp .35s ease}
+
+.topClassic{position:fixed;top:0;left:0;right:0;background:linear-gradient(135deg,#000,#1a1a1a 55%,#c9a227,#000);background-size:200% 200%;animation:shine 4s linear infinite;color:#fff;padding:10px 12px;text-align:center;z-index:80;border-bottom:4px solid #fbbf24;box-shadow:0 4px 20px #0006}
+.qmTop{font-size:28px;font-weight:900;line-height:1;letter-spacing:1px;text-shadow:0 2px 0 #000}.qmTop span{background:linear-gradient(90deg,#fbbf24,#fff7cc,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.mrTop{font-size:17px;font-weight:900;color:#4ade80;letter-spacing:2.5px;line-height:1;margin-top:2px;text-shadow:0 1px 0 #000}
+.sealSlogan{display:inline-block;background:linear-gradient(90deg,#fbbf24,#fff7cc,#fbbf24);color:#111;font-weight:900;font-size:10px;padding:4px 10px;border-radius:20px;margin-top:5px;box-shadow:0 2px 8px #0003}
+
+.themeBtn{position:absolute;top:6px;left:6px;background:#fff;color:#111;border-radius:12px;padding:4px 7px;font-size:10px;font-weight:900;line-height:1.05;text-align:center;cursor:pointer;box-shadow:0 2px 8px #0004;border:2px solid #fbbf24}
+.clientBtn{position:absolute;top:54px;left:6px;background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;border-radius:12px;padding:4px 7px;font-size:10px;font-weight:900;line-height:1.05;text-align:center;cursor:pointer;min-width:64px;box-shadow:0 3px 10px #16a34a66;border:2px solid #fff}
+.sellerTopBtn{position:absolute;top:98px;left:6px;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border-radius:12px;padding:4px 7px;font-size:10px;font-weight:900;line-height:1.05;text-align:center;cursor:pointer;min-width:64px;box-shadow:0 3px 10px #f9731666;border:2px solid #fff}
+
+.card,.admBlock{background:#ffffffee;border:1px solid #fde68a;border-radius:18px;padding:14px;margin:12px;box-shadow:0 6px 18px #0001}
+.admGrid{display:grid;grid-template-columns:1fr;gap:12px;padding:0 12px}
+@media(min-width:760px){.admGrid{grid-template-columns:1fr 1fr}}
+.admGrid .admBlock{margin:0}
+
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:2px solid #e5e7eb;border-radius:12px;font-size:15px;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:#fbbf24;outline:none;box-shadow:0 0 0 3px #fbbf2433}
+button{padding:11px 12px;border:0;border-radius:12px;font-weight:800;cursor:pointer;transition:.15s}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.btnG{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;box-shadow:0 4px 12px #16a34a44}
+.btnO{background:linear-gradient(135deg,#f97316,#fb923c);color:#fff;box-shadow:0 4px 12px #f9731644}
+.btnR{background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff}
+.btnW{background:linear-gradient(135deg,#ca8a04,#eab308);color:#111}
+.btnBlue{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;box-shadow:0 4px 12px #2563eb44}
+.btnGold{background:linear-gradient(90deg,#c9a227,#fbbf24,#c9a227);color:#111;box-shadow:0 4px 12px #c9a22744}
+.hidden{display:none!important}
+.catRow{display:flex;gap:9px;overflow-x:auto;padding:8px 10px}
+.catItem{min-width:74px;background:#fff;color:#111;border:2px solid #fde68a;border-radius:16px;padding:9px 4px;text-align:center;cursor:pointer;box-shadow:0 3px 8px #0001}
+.catItem:active{transform:scale(.95);border-color:#fbbf24}
+.price{font-size:22px;font-weight:900;color:#16a34a}
+
+nav{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(180deg,#1a1a1a,#000);display:flex;justify-content:space-around;padding:10px 4px 12px;z-index:20;border-top:3px solid #c9a227;box-shadow:0 -4px 16px #0003}
+nav button{background:none;color:#fff;font-size:11px;padding:6px;border-radius:10px}
+nav button:active{background:#c9a227;color:#111}
+
+#admSecret{position:fixed;bottom:6px;left:6px;width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#b45309);border:1px solid #ffffff88;opacity:.65;z-index:85;cursor:pointer}
+
+#adBubble{position:fixed;right:12px;bottom:84px;width:280px;height:185px;min-width:90px;min-height:65px;max-width:94vw;max-height:70vh;border-radius:18px;background:linear-gradient(145deg,#111827,#1f2937);color:#fff;font-size:11px;font-weight:800;display:flex;flex-direction:column;justify-content:space-between;padding:8px;box-shadow:0 10px 26px #0008;z-index:75;border:2px solid #fbbf24;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+.adBubbleHeader{display:flex;align-items:center;justify-content:space-between;gap:4px;cursor:grab;touch-action:none;-webkit-touch-callout:none;background:#00000066;padding:5px 7px;border-radius:10px}
+.adBubbleTitle{font-size:11px;font-weight:900;color:#fbbf24;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.adMuteBtn{background:#fbbf24;color:#111;padding:3px 7px;border-radius:8px;font-size:10px;font-weight:900;flex-shrink:0}
+.adBubbleMediaWrap{flex:1;width:100%;margin-top:6px;border-radius:12px;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center;position:relative;touch-action:none}
+.adBubbleMediaWrap video,.adBubbleMediaWrap img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.adBubblePlaceholder{font-size:12px;color:#fde68a;text-align:center;padding:8px;pointer-events:none}
+.adResizeHandle{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 45%,#fbbf24 45%,#fbbf24 100%);border-bottom-right-radius:16px}
+
+#cartBubble{position:fixed;right:12px;top:168px;background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;border-radius:30px;padding:9px 13px;font-weight:900;font-size:12px;box-shadow:0 6px 16px #16a34a66;z-index:70;border:2px solid #fff;cursor:grab;touch-action:none}
+
+#cartModal{position:fixed;inset:0;background:#0009;z-index:150;display:flex;align-items:center;justify-content:center;padding:12px}
+#cartBox{background:#fff;color:#111;width:100%;max-width:460px;max-height:85vh;overflow-y:auto;border-radius:18px;padding:16px;box-shadow:0 10px 30px #0006}
+.cartItem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #e5e7eb}
+
+#notifPop{position:fixed;top:0;left:0;right:0;background:#111;color:#fff;padding:14px 12px;text-align:center;font-weight:900;z-index:120;transform:translateY(-110%);transition:transform .35s ease;border-bottom:3px solid #fbbf24;font-size:13px;cursor:pointer;box-shadow:0 6px 20px #0008}#notifPop.show{transform:translateY(0)}
+
+#pinSecretAdm{position:absolute;top:6px;right:10px;width:24px;height:7px;border-radius:999px;background:#dc262638;border:1px solid #dc262655;opacity:.55;z-index:10;cursor:pointer;transition:opacity .2s}
+#pinSecretAdm:hover{opacity:.9}
+
+.shieldBadge{display:inline-flex;align-items:center;gap:5px;background:#fef3c7;color:#78350f;border:1px solid #f59e0b;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:900}
+.msgSmall{font-size:13px;padding:10px;margin:6px 0;border:1px solid #fde68a;border-radius:12px;background:#fffbeb;color:#111}
+.payOpt{margin:4px;background:#f3f4f6;color:#111;border:2px solid #e5e7eb}
+.cakeBar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.cakeBtn{background:#e5e7eb;color:#111;padding:8px 10px;border-radius:10px;font-size:12px;font-weight:800}
+.cakeBtn.active{background:#111;color:#fbbf24}
+
+.headerSeal{position:relative;width:68px;height:68px;border-radius:50%;padding:3px;background:conic-gradient(#fff7cc,#eab308,#16a34a,#c9a227,#fff7cc);box-shadow:0 6px 16px #0007;animation:floaty 3s ease-in-out infinite}
+.headerSealInner{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fffbeb,#eab308 58%,#785500);border:2px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2px}
+
+.sealBox{position:relative;width:78px;height:78px;border-radius:50%;padding:3px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;box-shadow:0 6px 14px #0004}
+.sealInner{width:100%;height:100%;border-radius:50%;border:2px solid #ffffffd9;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3px;box-shadow:inset 0 2px 6px #ffffff55}
+.seal-elite{background:conic-gradient(#fef08a,#c9a227,#f59e0b,#fef08a)}
+.seal-elite .sealInner{background:radial-gradient(circle at 30% 25%,#fff7cc,#c9a227 62%,#6e5200);color:#111}
+.seal-cliente{background:conic-gradient(#bfdbfe,#2563eb,#1d4ed8,#bfdbfe)}
+.seal-cliente .sealInner{background:radial-gradient(circle at 30% 25%,#93c5fd,#2563eb 62%,#1e3a8a);color:#fff}
+.seal-vendedor{background:conic-gradient(#bbf7d0,#16a34a,#15803d,#bbf7d0)}
+.seal-vendedor .sealInner{background:radial-gradient(circle at 30% 25%,#86efac,#16a34a 62%,#14532d);color:#fff}
+.seal-certificado{background:conic-gradient(#fef08a,#eab308,#16a34a,#fef08a)}
+.seal-certificado .sealInner{background:radial-gradient(circle at 30% 25%,#fef9c3,#eab308 52%,#15803d 100%);color:#111}
+
+.badgePill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;margin-left:4px}
+.st-ativo,.st-aprovado{background:#dcfce7;color:#166534}
+.st-pendente{background:#fef08a;color:#854d0e}
+.st-suspenso{background:#ffedd5;color:#9a3412}
+.st-bloqueado{background:#fee2e2;color:#991b1b}
+
+#termsSection ul{padding-left:18px;margin:6px 0}
+#termsSection li{margin-bottom:4px}
+#termsSection h3{margin:14px 0 6px;color:#b45309}
+body[data-theme="escuro"] #termsSection h3,body[data-theme="ouro-preto"] #termsSection h3{color:#fbbf24}
+</style>
+</head>
+<body data-theme="classico">
+<header class="topClassic">
+<button class="themeBtn" onclick="cycleTheme()">🌙<br>Mudar<br>Tema</button>
+<button class="clientBtn" id="clientBtnTop" onclick="openClientPopup()">Login<br>Cadastro<br>Cliente</button>
+<button class="sellerTopBtn" id="sellerBtnTop" onclick="openSellerRegister()">🏪<br>Cadastro<br>Vendedor</button>
+
+<div style="position:absolute;top:6px;right:6px" class="headerSeal">
+  <div class="headerSealInner">
+    <span style="font-size:5.5px;font-weight:900;color:#111">🌿 MERCADO RÁPIDO 🌿</span>
+    <span style="font-size:14px;font-weight:900;color:#111;line-height:1.05">MBM ✓</span>
+    <span style="font-size:5.5px;font-weight:900;color:#111">QUICK MARKET</span>
+    <span style="font-size:5.5px;font-weight:900;color:#111">SELO OFICIAL</span>
+  </div>
+</div>
+
+<div class="qmTop">QUICK <span>MARKET</span></div>
+<div class="mrTop">Mercado Rápido</div>
+<div class="sealSlogan">⭐ Onde Moçambique compra e vende rápido ⭐</div>
+<div style="margin-top:6px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
+  <button id="installMainBtn" onclick="openInstall()" style="background:#fff;color:#111;padding:6px 12px;font-size:12px;border-radius:20px;box-shadow:0 3px 10px #0003">📲 Instalar APP - 1 Clique</button>
+  <button onclick="toggleInstallEditor()" style="background:#fbbf24;color:#111;padding:6px 10px;font-size:11px;border-radius:20px;box-shadow:0 3px 10px #0003">✏️ Editar Instalação</button>
+</div>
+<div id="installMini" class="hidden" style="background:#fff;color:#111;border-radius:12px;padding:10px;margin-top:6px;font-size:12px;box-shadow:0 4px 12px #0002;max-width:520px;margin-left:auto;margin-right:auto">
+  <b id="installHeaderLabel">Instalar por 1 clique para:</b><br>
+  <div style="margin-top:6px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
+    <button class="btnG" onclick="doInstall('Android')" style="padding:7px">A - Android</button>
+    <button class="btnBlue" onclick="doInstall('iOS')" style="padding:7px">I - iOS</button>
+    <button style="background:#111;color:#fff;padding:7px" onclick="doInstall('Windows')">W - Windows</button>
+  </div>
+  <div id="installFeedbackBox" style="margin-top:8px;font-size:11px;font-weight:700;color:#111;background:#f8fafc;padding:7px;border-radius:8px"></div>
+</div>
+</header>
+
+<div id="notifPop" onclick="handleNotifClick()">🔔 <span id="notifText"></span> — Clica para ver</div>
+
+<div id="installEditorCard" class="card hidden" style="border-color:#2563eb;background:#eff6ff">
+  <h3 style="margin-top:0">✏️ Configurar Instalação por 1 Clique (Editável)</h3>
+  <label><b>Texto do botão principal:</b></label>
+  <input id="editInstBtnText" placeholder="Ex: 📲 Instalar APP - 1 Clique">
+
+  <label><b>A - Android (mensagem / ação 1 clique):</b></label>
+  <textarea id="editInstAndroid" rows="2" placeholder="Instrução ou link de instalação Android..."></textarea>
+
+  <label><b>I - iOS / iPhone (mensagem / ação 1 clique):</b></label>
+  <textarea id="editInstIos" rows="2" placeholder="Instrução ou link de instalação iOS..."></textarea>
+
+  <label><b>W - Windows / PC (mensagem / ação 1 clique):</b></label>
+  <textarea id="editInstWindows" rows="2" placeholder="Instrução ou link de instalação Windows..."></textarea>
+
+  <label><b>URL opcional de pacote/atalho direto (se vazio, usa o PWA atual):</b></label>
+  <input id="editInstUrl" placeholder="https://... (opcional)">
+
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+    <button class="btnG" onclick="saveInstallConfig()" style="flex:1">💾 Salvar Configuração</button>
+    <button class="btnW" onclick="resetInstallConfig()" style="flex:1">🔄 Restaurar Padrão</button>
+    <button class="btnR" onclick="toggleInstallEditor()" style="flex:1">✖ Fechar</button>
+  </div>
+  <p id="installEditorMsg" style="font-size:12px;font-weight:800;margin:6px 0 0"></p>
+</div>
+
+<div id="clientPopup" class="card hidden"><h2>👤 Cadastro Cliente</h2><input id="cName" placeholder="Nome completo *"><input id="cPhone" placeholder="Telefone 9 dígitos *"><button class="btnBlue" onclick="showSection('termsSection');window._termsRead=true" style="width:100%">📜 ABRIR E LER TERMOS ANTES DE ACEITAR</button><label style="display:block;margin-top:8px"><input type="checkbox" id="acceptTermsClient" style="width:auto"> Li e aceito os <b onclick="showSection('termsSection');window._termsRead=true" style="color:#2563eb;text-decoration:underline;cursor:pointer">Termos e Condições de Uso - Quick Market</b></label><button class="btnG" onclick="loginClient()" style="width:100%">✅ OK - CADASTRAR</button><p id="clientMsg"></p><button onclick="document.getElementById('clientPopup').classList.add('hidden')">Fechar</button></div>
+
+<div id="sellerRegisterBox" class="card hidden">
+  <h2>🏪 Cadastro de Vendedor</h2>
+  <input id="sName" placeholder="Nome verdadeiro *"><input id="sStore" placeholder="Nome da loja / banca *"><input id="sPhone" placeholder="Telefone *"><input id="sWA" placeholder="WhatsApp"><input id="sBI" placeholder="Nº do BI *">
+  <label><b>📸 Foto BI - Frente *</b></label><input type="file" id="biFront" accept="image/*"><button class="btnBlue" onclick="document.getElementById('biFront').click()" style="width:100%">📸 Tirar / Upload Frente</button>
+  <label><b>📸 Foto BI - Verso *</b></label><input type="file" id="biBack" accept="image/*"><button class="btnBlue" onclick="document.getElementById('biBack').click()" style="width:100%">📸 Tirar / Upload Verso</button>
+  <select id="sHasStore"><option value="Sim">Tenho loja física - Sim</option><option value="Não">Não tenho loja - Banca / Ambulante</option></select>
+  <input id="sExactAddr" placeholder="Endereço exato da loja"><input id="sBancaLocal" placeholder="Local da banca"><input id="sBairro" placeholder="Bairro">
+  <label>O que vendes? *</label><select id="sCat"><option value="">Escolhe categoria</option></select>
+  <select id="sTaxa"><option value="10">Baixa / Média Renda - 10 MTS/dia</option><option value="15">Alta Renda - 15 MTS/dia</option></select>
+  <button class="btnBlue" onclick="showSection('termsSection');window._termsRead=true" style="width:100%">📜 ABRIR E LER TERMOS ANTES DE ACEITAR</button>
+  <label style="display:block;margin-top:8px"><input type="checkbox" id="acceptTerms" style="width:auto"> Li e aceito os <b onclick="showSection('termsSection');window._termsRead=true" style="color:#2563eb;text-decoration:underline;cursor:pointer">Termos e Condições de Uso - Quick Market</b></label>
+  <button class="btnG" onclick="submitSeller()" style="width:100%">📩 ENVIAR PARA APROVAÇÃO</button>
+  <p id="sellerMsg"></p>
+  <button onclick="document.getElementById('sellerRegisterBox').classList.add('hidden')" style="width:100%;margin-top:6px">Fechar</button>
+</div>
+
+<div id="loginBox">
+  <div class="card">
+    <h2>🏠 Início</h2>
+    <input id="search" placeholder="🔍 Pesquisar..." oninput="render()">
+    <div class="catRow" id="catRow"></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:0 12px">
+    <h2 style="margin:0">✨ Destaques</h2>
+    <span id="syncStatus" style="font-size:11px;font-weight:700;color:#16a34a">● Pronto</span>
+  </div>
+  <div id="products"></div>
+</div>
+
+<div id="sellerBox" class="hidden">
+  <div id="sellerAlbum" class="card hidden">
+    <h3>📁 Álbum Vendedor - Privado</h3>
+    <div id="albumContent"></div>
+    <button class="btnR" onclick="deleteMyProducts()" style="width:100%;margin-top:8px">🗑️ Tirar Toda Publicação</button>
+    <button class="btnBlue" onclick="document.getElementById('photoInput').click()" style="width:100%;margin-top:6px">🔄 Trocar Fotos</button>
+  </div>
+
+  <div class="card" style="background:#fffbeb;border-color:#f59e0b">
+    <h3>⚖️ Reivindicar Taxa Ativa</h3>
+    <p style="font-size:12px;margin:4px 0">Se já pagaste a taxa e ainda estás dentro do prazo, mas o app bloqueia publicar novos produtos ou trocar fotos, reivindica aqui:</p>
+    <input id="claimCodeInput" placeholder="Código do pagamento / referência (ex: QM-...)">
+    <input id="claimIssueInput" placeholder="Ex: Não deixa publicar mais produtos / Não deixa trocar fotos">
+    <button class="btnGold" onclick="claimActiveFee()" style="width:100%">🛡️ REIVINDICAR TAXA E LIBERAR FUNÇÕES</button>
+    <p id="claimStatusMsg" style="font-size:12px;font-weight:800;margin:6px 0 0"></p>
+  </div>
+
+  <div class="card">
+    <h3>📦 Publicar Produto</h3>
+    <input id="pTitle" placeholder="Nome do produto *"><select id="pCat"><option value="">Tipo do artigo *</option></select><input id="pPrice" type="number" placeholder="Preço em MTS *">
+    <label><b>📸 Fotos</b> - até 6 máx - X para tirar (auto-destruição após 3 dias)</label>
+    <div id="photoGrid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"></div>
+    <input type="file" id="photoInput" accept="image/*" multiple style="display:none" onchange="addPhotos(event)">
+    <button class="btnBlue" onclick="document.getElementById('photoInput').click()" style="width:100%">➕ Adicionar Fotos (Máx. 6)</button>
+    <p id="gridInfo">0 / 6 fotos</p>
+    <label><b>✍️ Informação do produto *</b></label>
+    <textarea id="pDesc" placeholder="Ex: Ténis novo, tamanho 42..." maxlength="150" oninput="countDesc()" rows="3"></textarea>
+    <p id="descCount" style="text-align:right;font-size:12px">0 / 150 caracteres</p>
+
+    <div class="msgSmall" style="background:#f0fdf4;border-color:#16a34a">
+      <b>💳 Comprovativo de Pagamento das Taxas (Obrigatório) *</b><br>
+      <small>M-Pesa 842835675 | E-Mola 872835675 | M-BIM 357003457</small>
+      <input id="pubProofCode" placeholder="Código / Mensagem SMS / Referência do pagamento *">
+      <label style="font-size:12px;margin-top:4px;display:block">Foto / Screenshot do comprovativo *:</label>
+      <input type="file" id="pubProofFile" accept="image/*" onchange="handlePubProof(event)">
+      <div id="pubProofStatus" style="font-size:12px;font-weight:800;color:#166534">Nenhum comprovativo anexado</div>
+    </div>
+
+    <button class="btnG" onclick="publishProductCORRECT()" style="width:100%">✅ ENVIAR PARA APROVAÇÃO DO ADM</button>
+    <p id="publishMsg"></p>
+  </div>
+
+  <div class="card">
+    <h3>🛒 Pedidos Recebidos</h3>
+    <div id="sellerOrdersList"><div class="msgSmall">Nenhum pedido registado ainda.</div></div>
+  </div>
+
+  <div class="card">
+    <h3>🚩 Reclamações</h3>
+    <textarea id="complaintInput" placeholder="Regista ou consulta reclamações sobre pedidos, entregas ou produtos..." rows="2"></textarea>
+    <button class="btnO" onclick="addSellerComplaint()" style="width:100%">📩 Enviar / Registar Reclamação</button>
+    <div id="sellerComplaintsList" style="margin-top:8px"></div>
+  </div>
+</div>
+
+<div id="adminBox" class="hidden" style="position:relative">
+  <div id="pinSecretAdm" title="3 cliques para habilitar troca de PIN"></div>
+  <div class="admBlock">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+      <h2 style="margin:0">🔐 ADM - MBM</h2>
+      <span class="shieldBadge">🛡️ PIN & TOKEN Protegidos</span>
+    </div>
+    <input id="adminPin" type="password" autocomplete="off" placeholder="🛡️ PIN ADM - 12 dígitos" maxlength="12">
+    <input id="adminToken" type="password" autocomplete="off" placeholder="🛡️ TOKEN - 12 dígitos" maxlength="12">
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button onclick="adminLogin()" style="flex:1;background:#111;color:#fff">🛡️ ENTRAR COMO ADM</button>
+      <button class="btnR" onclick="adminLogout()" style="flex:1">🚪 LOGOUT (AUTO-DESTRUIR PIN)</button>
+    </div>
+    <p id="adminMsg" style="color:red;font-weight:800"></p>
+    <div id="changePinBox" class="hidden">
+      <h3>🔑 Trocar PIN</h3>
+      <input id="oldPin" type="password" autocomplete="off" placeholder="PIN antigo">
+      <input id="newPin" type="password" autocomplete="off" placeholder="PIN novo - 12 dígitos">
+      <input id="newPin2" type="password" autocomplete="off" placeholder="Confirma PIN novo">
+      <button class="btnG" onclick="changePin()" style="width:100%">✅ OK - Trocar</button>
+      <p id="pinChangeMsg"></p>
+      <p style="font-size:11px">Depois clica 3x na faixa discreta para bloquear de novo.</p>
+    </div>
+  </div>
+
+  <div id="adminPanel" class="hidden">
+    <div class="admBlock">
+      <h3>🗂️ Acesso Rápido - Listas, Firestore & Instalação</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btnG" onclick="openSellerGeneralList()">🏪 Lista Geral de Vendedores (1 Clique)</button>
+        <button class="btnBlue" onclick="toggleAdmBlock('admClientsBlock')">👥 Lista de Clientes Cadastrados</button>
+        <button class="btnGold" onclick="toggleAdmBlock('admCakeBlock')">🎂 Lista em Bolo (Aprovados / Suspensos / Bloqueados)</button>
+        <button class="btnO" onclick="toggleInstallEditor()">✏️ Editar Instalação 1 Clique</button>
+        <button class="btnBlue" onclick="seedInitialFirestoreDocs()">🌱 Criar Doc Inicial Firestore</button>
+      </div>
+      <div id="firestoreSeedMsg" style="font-size:12px;font-weight:800;margin-top:6px;color:#166534"></div>
+    </div>
+
+    <div id="admGeneralSellersBlock" class="admBlock hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">🏪 Lista Geral de Vendedores (Nomes Originais)</h3>
+        <button onclick="toggleAdmBlock('admGeneralSellersBlock')" style="padding:5px 9px">✖</button>
+      </div>
+      <div id="generalSellersList" style="margin-top:8px"></div>
+    </div>
+
+    <div id="admCakeBlock" class="admBlock hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">🎂 Lista em Bolo por Estado</h3>
+        <button onclick="toggleAdmBlock('admCakeBlock')" style="padding:5px 9px">✖</button>
+      </div>
+      <div class="cakeBar">
+        <button class="cakeBtn active" id="cakeTabAprovado" onclick="selectCakeTab('aprovado')">✅ Aprovados</button>
+        <button class="cakeBtn" id="cakeTabSuspenso" onclick="selectCakeTab('suspenso')">⏸️ Suspensos</button>
+        <button class="cakeBtn" id="cakeTabBloqueado" onclick="selectCakeTab('bloqueado')">🚫 Bloqueados</button>
+      </div>
+      <div id="cakeListContent"></div>
+    </div>
+
+    <div class="admGrid">
+      <div class="admBlock">
+        <h3>🎨 Temas Especiais - ADM</h3>
+        <button onclick="setTheme('ouro')" class="btnGold" style="width:100%;margin-bottom:8px">👑 TEMA ESPECIAL OURO MBM - Só ADM</button>
+        <button onclick="setTheme('ouro-preto')" style="background:linear-gradient(135deg,#111,#c9a227);color:#fff;width:100%;margin-bottom:8px">🖤 TEMA DOURADO PRETO</button>
+        <button onclick="setTheme('cativante')" style="background:linear-gradient(135deg,#f43f5e,#f59e0b);color:#fff;width:100%">✨ TEMA CATIVANTE ESPECIAL</button>
+      </div>
+
+      <div class="admBlock">
+        <h3>🏅 Selos Oficiais MBM - Embutidos</h3>
+        <p style="font-size:12px">Todos MBM ✓, Mercado Rápido. Cada um com sua cor e design.</p>
+        <div style="display:flex;gap:8px;justify-content:space-around;text-align:center;flex-wrap:wrap">
+          <div>
+            <div class="sealBox seal-elite"><div class="sealInner"><span style="font-size:6px;font-weight:900">MERCADO RÁPIDO</span><b style="font-size:13px">MBM ✓</b><span style="font-size:7px;font-weight:900">ELITE</span></div></div>
+            <button onclick="openAssign('Elite')">🏅 Atribuir Elite</button>
+          </div>
+          <div>
+            <div class="sealBox seal-cliente"><div class="sealInner"><span style="font-size:6px;font-weight:900">MERCADO RÁPIDO</span><b style="font-size:13px">MBM ✓</b><span style="font-size:7px;font-weight:900">CLIENTE</span></div></div>
+            <button onclick="openAssign('Cliente')">🏅 Atribuir Cliente</button>
+          </div>
+          <div>
+            <div class="sealBox seal-vendedor"><div class="sealInner"><span style="font-size:6px;font-weight:900">MERCADO RÁPIDO</span><b style="font-size:13px">MBM ✓</b><span style="font-size:7px;font-weight:900">VENDEDOR</span></div></div>
+            <button onclick="openAssign('Vendedor')">🏅 Atribuir Vendedor</button>
+          </div>
+          <div>
+            <div class="sealBox seal-certificado"><div class="sealInner"><span style="font-size:6px;font-weight:900">MERCADO RÁPIDO</span><b style="font-size:13px">MBM ✓</b><span style="font-size:7px;font-weight:900">CERTIFICADO</span></div></div>
+            <button onclick="openAssign('Certificado')">🏅 Atribuir Certificado</button>
+          </div>
+        </div>
+        <div id="assignBox" class="hidden">
+          <p><b>Atribuir para quem?</b></p>
+          <button class="btnBlue" onclick="showAssignList('cliente')">👤 Cliente - Ver lista</button>
+          <button class="btnG" onclick="showAssignList('vendedor')">🏪 Vendedor - Ver lista</button>
+          <div id="assignList"></div>
+        </div>
+      </div>
+
+      <div class="admBlock">
+        <h3>⏳ Publicações - Moderação ADM</h3>
+        <div id="pendingList"></div>
+      </div>
+
+      <div class="admBlock">
+        <h3>1️⃣ VENDEDORES / PERFIS - Moderação ADM</h3>
+        <div id="pending"></div>
+      </div>
+
+      <div id="admClientsBlock" class="admBlock">
+        <h3>👥 CLIENTES CADASTRADOS - Moderação ADM</h3>
+        <div id="clientsAdminList"></div>
+      </div>
+
+      <div class="admBlock">
+        <h3>2️⃣ PAGAMENTOS & REIVINDICAÇÕES</h3>
+        <p>M-Pesa 842835675 | E-Mola 872835675 | M.Bim ***457</p>
+        <div id="payments"></div>
+      </div>
+
+      <div class="admBlock">
+        <h3>🎫 Códigos Pagamento</h3>
+        <div id="payCodesList"></div>
+      </div>
+
+      <div class="admBlock">
+        <h3>📩 MENSAGENS - 2 Partes</h3>
+        <textarea id="broadcastMsg" placeholder="Mensagem para todos..." rows="2"></textarea>
+        <button class="btnO" onclick="sendBroadcast()" style="width:100%">📢 ENVIAR PARA TODOS</button>
+        <select id="msgTo"><option value="">Escolhe vendedor pelo nome verdadeiro...</option></select>
+        <input id="msgIndividual" placeholder="Mensagem individual...">
+        <button class="btnG" onclick="sendIndividual()" style="width:100%">💬 ENVIAR INDIVIDUAL</button>
+        <div id="msgList"></div>
+      </div>
+
+      <div class="admBlock">
+        <h3>3️⃣ ANÚNCIOS 24/24 (CLOUDINARY • MÁX. 7 DIAS)</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <button class="btnG" onclick="setBubbleVisible(true)" style="flex:1">➕ Adicionar Balão ao Público</button>
+          <button class="btnR" onclick="setBubbleVisible(false)" style="flex:1">➖ Remover Balão do Público</button>
+        </div>
+
+        <input type="file" id="adFile" accept="video/*,image/*" onchange="stageAdFile(event)" style="display:none">
+        <button type="button" class="btnBlue" onclick="document.getElementById('adFile').click()" style="width:100%">📁 1. CARREGAR VÍDEO / IMAGEM</button>
+        <div id="selectedAdFileInfo" class="msgSmall" style="margin-top:6px">Nenhum ficheiro carregado (máx. 40 MB vídeo / 8 MB imagem)</div>
+
+        <label style="display:block;margin-top:6px"><b>2. Preenche os dados do anúncio com calma:</b></label>
+        <input id="adTitle" placeholder="Título curto do anúncio (ex: Promoção Calçado)">
+        <input id="adPhone" placeholder="Telefone / WhatsApp do anúncio (ex: 842835675)">
+        <label>Duração de cada ciclo no loop:</label>
+        <select id="adSecs">
+          <option value="15">15 segundos</option>
+          <option value="30" selected>30 segundos</option>
+          <option value="45">45 segundos</option>
+        </select>
+        <label>Prazo da campanha (máx. 7 dias — auto-destrói depois):</label>
+        <select id="adDays">
+          <option value="1">1 dia (24h)</option>
+          <option value="3">3 dias (72h)</option>
+          <option value="7" selected>7 dias (Máximo)</option>
+        </select>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+          <button type="button" id="submitAdBtn" class="btnO" onclick="submitStagedAd()" style="flex:2">☁️ 3. ENVIAR ANÚNCIO</button>
+          <button type="button" class="btnW" onclick="clearStagedAd()" style="flex:1">🧹 Limpar</button>
+        </div>
+        <div id="adUploadStatus" style="font-size:12px;font-weight:800;margin-top:6px;color:#b45309"></div>
+        <div id="adsList" style="margin-top:8px"></div>
+      </div>
+
+      <div id="bonusCardBox" class="admBlock">
+        <h3>5️⃣ 🎁 BÓNUS - Dar Dias Grátis</h3>
+        <button class="btnGold" onclick="toggleBonusList()" style="width:100%">📋 Dar Dias Grátis</button>
+        <div id="bonusList" class="hidden">
+          <button class="btnG" onclick="setBonusMode('todos')" style="width:100%">🌍 Para Todos</button>
+          <button class="btnBlue" onclick="setBonusMode('individual')" style="width:100%;margin-top:6px">👤 Individual - Escolher</button>
+          <div id="bonusRows"></div>
+          <input id="bonusDays" type="number" placeholder="Dias grátis ex: 3">
+          <button class="btnG" onclick="giveFreeDays()" style="width:100%">✅ AUTORIZAR</button>
+          <p id="bonusMsg"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="paySection" class="card hidden"><h3>💰 Como Pagar Taxa</h3><div style="background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;text-align:center;padding:12px;border-radius:14px;font-weight:900;box-shadow:0 4px 12px #16a34a44">⛪ Domingo não se paga taxa</div><div style="display:flex;gap:8px;margin-top:8px"><div class="card" style="flex:1"><b>Baixa</b><p style="font-weight:900;color:#16a34a">10 MTS / dia</p><button class="btnG" onclick="selectRenda('baixa')" style="width:100%">Baixa</button></div><div class="card" style="flex:1"><b>Alta</b><p style="font-weight:900;color:#f97316">15 MTS / dia</p><button class="btnO" onclick="selectRenda('alta')" style="width:100%">Alta</button></div></div><button class="payOpt" onclick="selectDays(1,this)">📅 1 Dia</button><button class="payOpt" onclick="selectDays(3,this)">📅 3 Dias</button><button class="payOpt" onclick="selectDays(7,this)">📅 1 Semana</button><button class="payOpt" onclick="selectDays(14,this)">📅 2 Semanas</button><button class="payOpt" onclick="selectDays(30,this)">📅 1 Mês</button><div id="payTotal" style="background:#f0fdf4;color:#111;border:2px solid #16a34a;border-radius:14px;padding:12px;font-weight:900;text-align:center">Escolhe renda + dias</div><p><b>M-Pesa:</b> 842835675 <button onclick="copyNum('842835675')">📋 Copiar</button></p><p><b>E-Mola:</b> 872835675 <button onclick="copyNum('872835675')">📋 Copiar</button></p><p><b>M.Bim:</b> ***457 <button onclick="copyNum('357003457')">📋 Copiar</button> | NIB ****5757 | NUIB ****5505</p><label>📩 Cola mensagem:</label><textarea id="confirmMsg" placeholder="Cola aqui a mensagem..."></textarea><label>📸 Screenshot:</label><input type="file" id="proofShot" accept="image/*" onchange="previewShot(event)"><img id="proofPreview" style="width:100%;border-radius:12px;display:none"><label>🎫 Código - Gerado Sozinho:</label><input id="autoCode" readonly placeholder="Vai aparecer sozinho..." style="background:#fffbeb;font-weight:900;color:#b45309"><p id="autoDesc" style="font-size:12px"></p><button class="btnG" onclick="sendAllToADM()" style="width:100%">📩 ENVIAR TUDO PARA ADM</button><p id="payMsg"></p></div>
+
+<div id="donateSection" class="card hidden"><h3>❤️ Como Doar - Quick Market</h3><p>Doação voluntária, não reembolsável. Obrigado por apoiar a Quick Market.</p><p><b>M-Pesa:</b> 842835675 <button onclick="copyNum('842835675')">📋 Copiar</button></p><p><b>E-Mola:</b> 872835675 <button onclick="copyNum('872835675')">📋 Copiar</button></p><p><b>M-BIM:</b> 357003457 <button onclick="copyNum('357003457')">📋 Copiar</button></p><p><b>NIB:</b> 000100000035700345757</p><p><b>NUIB:</b> 202410000485505</p><button class="btnG" onclick="window.open('https://wa.me/258842835675?text=Quero%20doar%20para%20Quick%20Market','_blank')" style="width:100%">💬 Confirmar Doação no WhatsApp</button></div>
+
+<div id="termsSection" class="card hidden">
+  <div style="font-size:14px;line-height:1.6">
+    <h2 style="text-align:center;margin-bottom:4px">📜 TERMOS E CONDIÇÕES DE USO - QUICK MARKET</h2>
+    <p style="text-align:center;font-weight:900;color:#16a34a;margin-top:0">⭐ ONDE MOÇAMBIQUE COMPRA E VENDE RÁPIDO ⭐</p>
+
+    <h3>1. O QUE É O MBM QUICK MARKET</h3>
+    <p>O Quick Market é uma plataforma digital de anúncios, onde utilizadores podem publicar, comprar e vender artigos e produtos em Moçambique. O Quick Market é apenas um intermediário de exposição, não é vendedor, não é comprador, não é dono dos produtos anunciados.</p>
+
+    <h3>2. QUEM PODE USAR</h3>
+    <ul>
+      <li>Maiores de 18 anos.</li>
+      <li>Menores só com autorização dos pais ou encarregado de educação.</li>
+      <li>Cada utilizador é responsável pela sua conta, palavra-passe e por tudo que publica.</li>
+    </ul>
+
+    <h3>3. OBRIGAÇÕES DO VENDEDOR</h3>
+    <p>O vendedor compromete-se a:</p>
+    <ul>
+      <li>Publicar informações verdadeiras, completas e atualizadas sobre o produto.</li>
+      <li>Publicar fotos reais do produto que está a vender.</li>
+      <li>Indicar o preço real, estado real, defeitos, se existirem.</li>
+      <li>Não copiar fotos ou descrições de outros sem autorização.</li>
+      <li>Entregar o que anunciou, nas condições anunciadas.</li>
+      <li>Responder com honestidade às perguntas do comprador.</li>
+    </ul>
+
+    <h3>4. OBRIGAÇÕES DO COMPRADOR</h3>
+    <p>O comprador compromete-se a:</p>
+    <ul>
+      <li>Ler bem o anúncio antes de comprar.</li>
+      <li>Fazer perguntas antes de pagar.</li>
+      <li>Não fazer falsas promessas de compra para prejudicar o vendedor.</li>
+      <li>Cumprir com o pagamento e encontro combinados.</li>
+    </ul>
+
+    <h3>5. FALSIDADE, DOLO E MÁ-FÉ</h3>
+    <p>É expressamente proibido:</p>
+    <p><b>a) Falsidade:</b></p>
+    <ul>
+      <li>Publicar produtos falsos, que não existem.</li>
+      <li>Usar fotos falsas, roubadas da internet ou de outra pessoa.</li>
+      <li>Falsificar marca, origem, documento, recibo, garantia.</li>
+      <li>Criar conta falsa, nome falso, ou fingir ser outra pessoa.</li>
+    </ul>
+    <p><b>b) Dolo:</b></p>
+    <ul>
+      <li>Enganar o outro de propósito para ele comprar ou pagar.</li>
+      <li>Esconder defeito grave do produto sabendo que ele existe.</li>
+      <li>Dizer que o produto é novo sabendo que é usado e estragado.</li>
+      <li>Prometer entrega sabendo que não vai entregar.</li>
+    </ul>
+    <p><b>c) Má-fé:</b></p>
+    <ul>
+      <li>Agir com intenção de prejudicar, roubar, burlar ou enganar.</li>
+      <li>Receber pagamento e desaparecer.</li>
+      <li>Marcar encontro para roubar ou agredir.</li>
+      <li>Usar a plataforma para esquemas, burlas, pirâmides, lavagem de dinheiro.</li>
+    </ul>
+    <p>Qualquer ato de falsidade, dolo ou má-fé é motivo para:</p>
+    <ul>
+      <li>Remoção imediata do anúncio.</li>
+      <li>Suspensão ou eliminação permanente da conta.</li>
+      <li>Bloqueio do número e do dispositivo.</li>
+      <li>Perda de qualquer direito de reclamação na plataforma.</li>
+    </ul>
+
+    <h3>6. ENCAMINHAMENTO À POLÍCIA E ENTIDADES COMPETENTES</h3>
+    <p>Se houver suspeita ou prova de crime, burla, roubo, falsificação, ameaça, ou qualquer conduta grave:</p>
+    <ul>
+      <li>O caso será encaminhado às autoridades competentes, nomeadamente à Polícia da República de Moçambique (PRM), ao Serviço Nacional de Investigação Criminal (SERNIC) e, quando aplicável, ao Ministério Público.</li>
+      <li>O Quick Market poderá fornecer às autoridades as informações que tem, como nome, número, prints, conversas, anúncios e registos de acesso, sempre que for legalmente solicitado ou necessário para investigação.</li>
+      <li>O utilizador que for vítima deve também fazer a sua própria denúncia na esquadra mais próxima e guardar provas: prints, número, conversas, comprovativo de pagamento.</li>
+    </ul>
+
+    <h3>7. O QUICK MARKET NÃO TOMA DECISÕES JUDICIAIS</h3>
+    <ul>
+      <li>O Quick Market NÃO é tribunal, NÃO é polícia, NÃO é juiz.</li>
+      <li>O Quick Market NÃO decide quem tem razão num crime.</li>
+      <li>O Quick Market NÃO condena, NÃO absolve, NÃO aplica pena de prisão ou multa.</li>
+      <li>As decisões sobre crime, culpa, indemnização, prisão ou punição são exclusivamente das entidades competentes: Polícia, SERNIC, Ministério Público e Tribunais de Moçambique.</li>
+    </ul>
+    <p>O papel do Quick Market é apenas: prevenir, suspender a conta, remover o anúncio, preservar provas e encaminhar o caso. A decisão final é sempre das autoridades.</p>
+
+    <h3>8. CONTEÚDO PROIBIDO</h3>
+    <p>É proibido anunciar: drogas, armas, produtos roubados, documentos falsos, pornografia, produtos ilegais, animais protegidos, medicamentos sem licença, ou qualquer coisa proibida por lei em Moçambique.</p>
+
+    <h3>9. PAGAMENTOS ENTRE COMPRADOR E VENDEDOR E ENCONTROS</h3>
+    <ul>
+      <li>O Quick Market não recebe pagamento por ti, salvo a taxa oficial do ponto 13.</li>
+      <li>Pagamento e entrega entre comprador e vendedor são combinados entre eles.</li>
+      <li>Recomenda-se encontro em lugar público, de dia, e nunca ir sozinho para lugar isolado.</li>
+      <li>O Quick Market não se responsabiliza por pagamentos feitos fora da plataforma ou por acordos feitos em privado.</li>
+    </ul>
+
+    <h3>10. RESPONSABILIDADE</h3>
+    <p>O Quick Market não é responsável por:</p>
+    <ul>
+      <li>Qualidade, defeito ou atraso do produto.</li>
+      <li>Dinheiro perdido por negócio entre utilizadores.</li>
+      <li>Encontros, acidentes ou conflitos entre utilizadores.</li>
+    </ul>
+    <p>Cada utilizador é responsável pelos seus atos.</p>
+
+    <h3>11. DENÚNCIAS</h3>
+    <p>Se vires um anúncio falso, burla ou comportamento suspeito, denuncia dentro do app e guarda provas. A equipa vai analisar e, se necessário, encaminhar às autoridades.</p>
+
+    <h3>12. ALTERAÇÕES</h3>
+    <p>Estes Termos podem ser atualizados. A versão nova vale a partir do momento em que for publicada no app.</p>
+
+    <h3>13. TAXAS E MÉTODOS DE PAGAMENTO - OFICIAIS E ÚNICOS</h3>
+    <p><b>13.1. Taxa única da Quick Market</b></p>
+    <ul>
+      <li>A Quick Market cobra apenas UMA taxa, que é a taxa de publicação / anúncio / renda diária.</li>
+      <li>Não existe nenhuma outra taxa. Não existe taxa de ativação, taxa de liberação, taxa de desbloqueio, taxa de entrega, taxa de garantia, taxa de verificação extra, ou qualquer outro valor.</li>
+      <li>Se alguém te pedir outro valor, dizendo que é taxa da Quick Market, é burla. Não pagues. Denuncia logo.</li>
+      <li>O valor da taxa é único e igual para todos na sua categoria, e está sempre visível dentro do app antes de pagares. Nenhum funcionário pode mudar o valor por telefone, WhatsApp ou Facebook.</li>
+    </ul>
+
+    <p><b>13.2. Valores das Taxas - Diárias</b></p>
+    <ul>
+      <li><b>Baixa Renda: 10 Meticais (10 MT) por dia</b></li>
+      <li><b>Alta Renda: 15 Meticais (15 MT) por dia</b></li>
+      <li>As taxas são pagas de <b>Segunda-feira a Sábado</b>.</li>
+      <li><b>Domingo não se paga renda. Domingo é grátis.</b></li>
+      <li>Estes são os únicos valores cobrados pela Quick Market sobre taxas e anúncios.</li>
+      <li>Nenhum valor acima de 10 MT por dia para Baixa Renda e 15 MT por dia para Alta Renda pode ser cobrado em nome da Quick Market.</li>
+      <li>Descontos, quando existirem, são de decisão particular da administração e não fazem parte destes Termos.</li>
+    </ul>
+
+    <p><b>13.3. Contas OFICIAIS e ÚNICAS da Quick Market (Mercado Rápido)</b></p>
+    <p>Os únicos meios oficiais para pagar as taxas e anúncios são:</p>
+    <p><b>a) M-Pesa - OFICIAL</b></p>
+    <ul>
+      <li>Número: <b>842835675</b></li>
+      <li>Este é o ÚNICO número M-Pesa da Quick Market. Qualquer outro número M-Pesa não é nosso.</li>
+    </ul>
+    <p><b>b) E-Mola - OFICIAL</b></p>
+    <ul>
+      <li>Número: <b>872835675</b></li>
+      <li>Este é o ÚNICO número E-Mola da Quick Market. Qualquer outro número E-Mola não é nosso.</li>
+    </ul>
+    <p><b>c) M-BIM / BIM - Conta OFICIAL</b></p>
+    <ul>
+      <li>Banco: BIM - Banco Internacional de Moçambique</li>
+      <li>Conta M-BIM: <b>357003457</b></li>
+      <li>NIB MZN: <b>000100000035700345757</b></li>
+      <li>NUIB MZN: <b>202410000485505</b></li>
+      <li>Esta é a ÚNICA conta BIM da Quick Market. Qualquer outra conta BIM não é nossa.</li>
+    </ul>
+
+    <p><b>13.4. Como a Taxa é Paga</b></p>
+    <ul>
+      <li>A taxa é paga antes da publicação / destaque do anúncio.</li>
+      <li>Depois de pagares, deves enviar o comprovativo apenas dentro do aplicativo, no campo oficial de comprovativo.</li>
+      <li>O Quick Market confirma o pagamento e só depois ativa o teu anúncio.</li>
+      <li>Nunca envies comprovativo ou código para número pessoal de alguém.</li>
+    </ul>
+
+    <p><b>13.5. Regras de segurança do pagamento</b></p>
+    <ul>
+      <li>Só paga para os números e contas que estão escritos NESTES TERMOS e dentro do app oficial.</li>
+      <li>Nunca pagues para número pessoal, número de funcionário, número de agente, ou número que te mandaram no WhatsApp, SMS ou chamada.</li>
+      <li>A Quick Market nunca vai te ligar a pedir para pagares para outro número.</li>
+      <li>Guarda sempre o comprovativo: SMS do M-Pesa / E-Mola, talão do BIM, print do pagamento.</li>
+      <li>Sem comprovativo, não podemos confirmar o pagamento.</li>
+      <li>Se pagaste para número errado, que não é o oficial, a Quick Market não é responsável, porque tu pagaste fora dos canais oficiais. Mas deves denunciar logo para encaminharmos à Polícia.</li>
+    </ul>
+
+    <p><b>13.6. Reembolso</b></p>
+    <ul>
+      <li>Taxa paga por anúncio já publicado e ativado não é reembolsável.</li>
+      <li>Se pagaste para número falso, o Quick Market não pode reembolsar, porque não recebeu esse dinheiro. Nesse caso, deves denunciar imediatamente à polícia e ao Quick Market com as provas.</li>
+    </ul>
+
+    <p><b>13.7. Sem brecha</b></p>
+    <p>Para não haver brecha:</p>
+    <ul>
+      <li>Só são válidos os números, contas e valores estipulados nestes Termos e dentro da lei.</li>
+      <li>Qualquer pessoa, funcionário ou não, que usar outro número, outra conta ou outro valor para receber em nome da Quick Market, está a agir fora da lei e será encaminhado às autoridades competentes - Polícia / SERNIC / Ministério Público, e aplica-se o ponto 5 e 6 destes Termos.</li>
+    </ul>
+
+    <h3>14. PROBLEMAS, MANUTENÇÃO E ATUALIZAÇÕES DO APLICATIVO</h3>
+    <ul>
+      <li>Em caso de problema, travamento ou falha no aplicativo, o utilizador deve reportar à Quick Market.</li>
+      <li>A Quick Market fará a manutenção e correção o mais rápido possível.</li>
+      <li>Em caso de atualização, a Quick Market irá informar a todos os utilizadores e trabalhadores.</li>
+      <li>Ao receber uma nova atualização, o utilizador pode aceitar ou não aceitar.</li>
+      <li>A Quick Market não é responsável por danos causados por falha temporária, falta de internet ou problema do telefone do utilizador.</li>
+    </ul>
+
+    <p style="text-align:center;font-weight:900;margin-top:16px">Ao usar o Quick Market, tu aceitas estes Termos. 🏬</p>
+  </div>
+  <button class="btnG" onclick="hideSections()" style="width:100%">✅ Fechar Termos</button>
+</div>
+
+<div id="supportSection" class="card hidden"><h3>🆘 Suporte</h3><p>ADM: 842835675</p><button class="btnG" onclick="window.open('https://wa.me/258842835675?text=Quero%20suporte%20Quick%20Market','_blank')" style="width:100%">💬 WhatsApp</button><button class="btnBlue" onclick="window.location.href='tel:842835675'" style="width:100%;margin-top:8px">📞 Ligar Suporte</button></div>
+
+<button id="cartBubble" onclick="if(!window._cartDragged)openCart()">🛒 Carrinho (<span id="cartCount">0</span>)</button>
+<div id="cartModal" class="hidden" onclick="if(event.target.id==='cartModal')closeCart()">
+  <div id="cartBox">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 style="margin:0">🛒 Meu Carrinho</h3>
+      <button class="btnR" onclick="closeCart()" style="padding:6px 10px">✖</button>
+    </div>
+    <div id="cartItems" style="margin-top:10px"></div>
+    <div id="cartTotal" style="font-size:18px;font-weight:900;color:#16a34a;margin:12px 0">Total: 0 MTS</div>
+    <button class="btnG" onclick="checkoutCart()" style="width:100%">✅ Finalizar Pedido no WhatsApp</button>
+    <button class="btnR" onclick="clearCart()" style="width:100%;margin-top:8px">🗑️ Limpar Carrinho</button>
+  </div>
+</div>
+
+<div id="adBubble" title="Arrasta com o dedo ou redimensiona no canto inferior direito">
+  <div class="adBubbleHeader" id="adBubbleDragHandle">
+    <span class="adBubbleTitle" id="adBubbleLabel">📢 Loop 24/24</span>
+    <button type="button" class="adMuteBtn" id="adMuteToggleBtn" onclick="toggleBubbleMute()">🔊 Som</button>
+  </div>
+  <div class="adBubbleMediaWrap" id="adBubbleMediaWrap">
+    <video id="adBubbleVideo" playsinline loop autoplay style="display:none"></video>
+    <img id="adBubbleImage" style="display:none" src="" alt="Anúncio">
+    <div id="adBubbleEmpty" class="adBubblePlaceholder">Sem anúncios ativos no loop</div>
+  </div>
+  <div class="adResizeHandle" id="adBubbleResizeHandle" title="Redimensionar"></div>
+</div>
+
+<div id="admSecret" title="Acesso ADM"></div>
+
+<nav>
+  <button onclick="showNav('home')">🏠<br>Início</button>
+  <button onclick="showNav('seller')">🏪<br>Vender</button>
+  <button onclick="showNav('pay')">💰<br>Pagar</button>
+  <button onclick="showNav('donate')">❤️<br>Doar</button>
+  <button onclick="showNav('terms')">📜<br>Termos</button>
+  <button onclick="showNav('support')">🆘<br>Suporte</button>
+</nav>
+
+<script>
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')){
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+</script>
+
+<script type="module">
+const CLOUDINARY_CLOUD_NAME = "ihwhwbnq";
+const CLOUDINARY_UPLOAD_PRESET = "quick-market_videos";
+const MAX_AD_DAYS = 7;
+const MAX_AD_MS = MAX_AD_DAYS * 24 * 60 * 60 * 1000;
+const MAX_VIDEO_BYTES = 40 * 1024 * 1024; // 40 MB
+const MAX_IMAGE_BYTES = 8 * 1024 * 1024;  // 8 MB
+
+let db = null;
+try {
+  const {initializeApp} = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+  const {getFirestore,collection,addDoc,onSnapshot,doc,updateDoc,deleteDoc,query,orderBy,limit} = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+
+  const firebaseConfig={apiKey:"AIzaSyBhH3QZ2qQYB830NXYCeNENV4EQUGNpbd0",authDomain:"quick-market-38ae6.firebaseapp.com",projectId:"quick-market-38ae6",storageBucket:"quick-market-38ae6.firebasestorage.app"};
+  const app=initializeApp(firebaseConfig);
+  db=getFirestore(app);
+  window.db=db;
+  window._fs={collection,addDoc,onSnapshot,doc,updateDoc,deleteDoc,query,orderBy,limit};
+} catch(e) {
+  db=null;
+  window.db=null;
+}
+
+function safeLoad(key,fallback){
+  try{
+    const raw=localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  }catch(e){
+    return fallback;
+  }
+}
+
+const DEFAULT_INSTALL_CFG={
+  btnText:'📲 Instalar APP - 1 Clique',
+  android:'Android: toque nos 3 pontos (⋮) > "Instalar aplicação" ou "Adicionar ao ecrã inicial" (ou use o prompt automático).',
+  ios:'iOS (iPhone/iPad): toque no botão Partilhar (□↑) no Safari > "Adicionar ao Ecrã Principal".',
+  windows:'Windows (PC): clique no ícone de instalação na barra de endereço ou menu (⋯) > Apps > "Instalar este site como uma aplicação".',
+  url:''
+};
+
+let products=safeLoad('qm_products',[]);
+let sellers=safeLoad('qm_sellers',[]);
+let clients=safeLoad('qm_clients',[]);
+let payments=safeLoad('qm_payments',[]);
+let msgs=safeLoad('qm_msgs',[]);
+let likes=safeLoad('qm_likes',{});
+let cart=safeLoad('qm_cart',[]);
+let rotationAds=safeLoad('qm_rotation_ads',[]);
+let orders=safeLoad('qm_orders',[]);
+let complaints=safeLoad('qm_complaints',[]);
+let feeClaims=safeLoad('qm_fee_claims',[]);
+let installCfg=Object.assign({},DEFAULT_INSTALL_CFG,safeLoad('qm_install_cfg',{}));
+let bubbleVisible=(function(){try{return localStorage.getItem('qm_bubble_visible')!=='false';}catch(e){return true;}})();
+let bubbleMuted=(function(){try{return localStorage.getItem('qm_bubble_muted')==='true';}catch(e){return false;}})();
+
+let stagedAdFile=null;
+let isUploadingAd=false;
+
+let loopCycleTimer=null;
+let notifHideTimer=null;
+let notifTargetTab='home';
+let currentRotIndex=0;
+let currentCakeTab='aprovado';
+
+let seenAdIds=new Set();
+let seenProdIds=new Set();
+let adsSnapshotReady=false;
+let prodsSnapshotReady=false;
+
+let photos=[];
+let pubProofData='';
+let selRenda=null,selDays=0,selCat='';
+let admClicks=0,lastClick=0,pinClicks=0,pinLast=0,admLogged=false,pinUnlocked=false,bonusMode='todos',currentSeal='';
+let ADM_PIN=(function(){try{return localStorage.getItem('qm_adm_pin')||'842835675123';}catch(e){return '842835675123';}})();
+let ADM_TOKEN='872835675123';
+const cats=[["🍔","Comida"],["👕","Roupa"],["📱","Celular"],["💻","Informática"],["🏠","Casa"],["🚗","Carros"],["💊","Saúde"],["⚽","Desporto"],["💄","Beleza"],["📚","Escola"],["🧸","Brinquedos"],["🔧","Outros"]];
+const THREE_DAYS_MS=3*24*60*60*1000;
+
+function saveAll(){
+  try{localStorage.setItem('qm_products',JSON.stringify(products))}catch(e){}
+  try{localStorage.setItem('qm_sellers',JSON.stringify(sellers))}catch(e){}
+  try{localStorage.setItem('qm_clients',JSON.stringify(clients))}catch(e){}
+  try{localStorage.setItem('qm_payments',JSON.stringify(payments))}catch(e){}
+  try{localStorage.setItem('qm_msgs',JSON.stringify(msgs))}catch(e){}
+  try{localStorage.setItem('qm_likes',JSON.stringify(likes))}catch(e){}
+  try{localStorage.setItem('qm_cart',JSON.stringify(cart))}catch(e){}
+  try{localStorage.setItem('qm_rotation_ads',JSON.stringify(rotationAds))}catch(e){}
+  try{localStorage.setItem('qm_orders',JSON.stringify(orders))}catch(e){}
+  try{localStorage.setItem('qm_complaints',JSON.stringify(complaints))}catch(e){}
+  try{localStorage.setItem('qm_fee_claims',JSON.stringify(feeClaims))}catch(e){}
+  try{localStorage.setItem('qm_install_cfg',JSON.stringify(installCfg))}catch(e){}
+  try{localStorage.setItem('qm_bubble_visible',String(bubbleVisible))}catch(e){}
+  try{localStorage.setItem('qm_bubble_muted',String(bubbleMuted))}catch(e){}
+}
+
+async function seedInitialFirestoreDocs(){
+  const msgEl=document.getElementById('firestoreSeedMsg');
+  if(!db || !window._fs){
+    if(msgEl)msgEl.innerText='⚠️ Firestore não conectado neste momento.';
+    return;
+  }
+  const now=Date.now();
+  try{
+    const {collection,addDoc,query,limit}=window._fs;
+    // Verifica se já existe pelo menos 1 produto inicial
+    if(products.length===0){
+      await addDoc(collection(db,"products"),{
+        id:now,
+        title:"Bem-vindo ao Quick Market",
+        cat:"Outros",
+        price:0,
+        desc:"Mercado Rápido ativo. Adicione o seu primeiro artigo.",
+        photo:"",
+        photos:[],
+        phone:"842835675",
+        status:"aprovado",
+        seller:"MBM Oficial",
+        createdAt:now
+      });
+    }
+    // Verifica se já existe anúncio inicial leve
+    if(rotationAds.length===0){
+      await addDoc(collection(db,"ads"),{
+        title:"Quick Market 24/24",
+        phone:"842835675",
+        secs:30,
+        days:1,
+        isVideo:false,
+        resourceType:"image",
+        src:"",
+        createdAt:now,
+        expiresAt:now+(1*24*60*60*1000)
+      });
+    }
+    if(msgEl)msgEl.innerText='✅ Documentos iniciais verificados/criados no Firestore!';
+  }catch(e){
+    if(msgEl)msgEl.innerText='❌ Erro ao criar doc inicial: '+(e && e.message ? e.message : e);
+  }
+}
+
+function playNotifChime(){
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(!AudioCtx)return;
+    const ctx=new AudioCtx();
+    const osc=ctx.createOscillator();
+    const gain=ctx.createGain();
+    osc.type='sine';
+    osc.frequency.setValueAtTime(740,ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(980,ctx.currentTime+0.14);
+    gain.gain.setValueAtTime(0.08,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.28);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime+0.29);
+  }catch(e){}
+}
+
+function triggerAppNotification(message,targetTab='home'){
+  const pop=document.getElementById('notifPop');
+  const txt=document.getElementById('notifText');
+  if(!pop||!txt)return;
+  notifTargetTab=targetTab;
+  txt.innerText=message;
+  pop.classList.add('show');
+  playNotifChime();
+  if(notifHideTimer)clearTimeout(notifHideTimer);
+  notifHideTimer=setTimeout(()=>{
+    pop.classList.remove('show');
+  },6500);
+}
+
+function handleNotifClick(){
+  hideNotif();
+  showNav(notifTargetTab||'home');
+}
+
+function applyInstallConfigUI(){
+  const mainBtn=document.getElementById('installMainBtn');
+  if(mainBtn)mainBtn.innerText=installCfg.btnText||DEFAULT_INSTALL_CFG.btnText;
+  const eBtn=document.getElementById('editInstBtnText');
+  const eAnd=document.getElementById('editInstAndroid');
+  const eIos=document.getElementById('editInstIos');
+  const eWin=document.getElementById('editInstWindows');
+  const eUrl=document.getElementById('editInstUrl');
+  if(eBtn)eBtn.value=installCfg.btnText||'';
+  if(eAnd)eAnd.value=installCfg.android||'';
+  if(eIos)eIos.value=installCfg.ios||'';
+  if(eWin)eWin.value=installCfg.windows||'';
+  if(eUrl)eUrl.value=installCfg.url||'';
+}
+
+function toggleInstallEditor(){
+  const card=document.getElementById('installEditorCard');
+  if(!card)return;
+  card.classList.toggle('hidden');
+  applyInstallConfigUI();
+  if(!card.classList.contains('hidden')){
+    window.scrollTo({top:card.offsetTop-168,behavior:'smooth'});
+  }
+}
+
+function saveInstallConfig(){
+  installCfg={
+    btnText:(document.getElementById('editInstBtnText').value||'').trim()||DEFAULT_INSTALL_CFG.btnText,
+    android:(document.getElementById('editInstAndroid').value||'').trim()||DEFAULT_INSTALL_CFG.android,
+    ios:(document.getElementById('editInstIos').value||'').trim()||DEFAULT_INSTALL_CFG.ios,
+    windows:(document.getElementById('editInstWindows').value||'').trim()||DEFAULT_INSTALL_CFG.windows,
+    url:(document.getElementById('editInstUrl').value||'').trim()
+  };
+  saveAll();
+  applyInstallConfigUI();
+  document.getElementById('installEditorMsg').innerText='✅ Configuração de instalação salva para Android, iOS e Windows!';
+}
+
+function resetInstallConfig(){
+  installCfg=Object.assign({},DEFAULT_INSTALL_CFG);
+  saveAll();
+  applyInstallConfigUI();
+  document.getElementById('installEditorMsg').innerText='🔄 Configuração restaurada para o padrão.';
+}
+
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
+
+function openInstall(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(()=>{deferredPrompt=null}).catch(()=>{});
+  }
+  document.getElementById('installMini').classList.toggle('hidden');
+}
+
+function doInstall(platform){
+  const fb=document.getElementById('installFeedbackBox');
+  const key=platform==='Android'?'android':(platform==='iOS'?'ios':'windows');
+  const msg=installCfg[key]||DEFAULT_INSTALL_CFG[key];
+  if(fb)fb.innerText=`[${platform}] ${msg}`;
+
+  if(installCfg.url){
+    try{window.open(installCfg.url,'_blank','noopener');}catch(e){}
+  }
+
+  if(deferredPrompt && (platform==='Android' || platform==='Windows')){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(r=>{
+      if(r.outcome==='accepted' && fb)fb.innerText=`✅ [${platform}] Instalado com sucesso!`;
+      deferredPrompt=null;
+    }).catch(()=>{});
+  }
+}
+
+async function purgeOldProductPhotos(){
+  const now=Date.now();
+  let changed=false;
+  for(const p of products){
+    const created=Number(p.createdAt)||Number(p.id)||0;
+    const hasPhoto=(Array.isArray(p.photos)&&p.photos.length>0)||Boolean(p.photo);
+    if(created>0 && (now-created)>=THREE_DAYS_MS && hasPhoto){
+      p.photos=[];
+      p.photo='';
+      p.photosExpiredAt=now;
+      changed=true;
+      if(p.docId && db && window._fs){
+        try{
+          await window._fs.updateDoc(window._fs.doc(db,"products",p.docId),{photos:[],photo:'',photosExpiredAt:now});
+        }catch(e){}
+      }
+    }
+  }
+  if(changed){
+    saveAll();
+    render();
+    renderAdmin();
+  }
+}
+
+function checkNewProductsNotification(list){
+  const published=list.filter(p=>p.status!=='pendente'&&p.status!=='bloqueado'&&p.status!=='suspenso');
+  const currentIds=new Set(published.map(p=>String(p.docId||p.id||p.title)));
+  if(!prodsSnapshotReady){
+    seenProdIds=currentIds;
+    prodsSnapshotReady=true;
+    return;
+  }
+  const newlyPublished=published.filter(p=>!seenProdIds.has(String(p.docId||p.id||p.title)));
+  seenProdIds=currentIds;
+  if(newlyPublished.length>0){
+    const first=newlyPublished[0];
+    const sellerName=first.seller||'Vendedor';
+    const prodTitle=first.title||'novo produto';
+    const msg=newlyPublished.length===1
+      ? `${sellerName} publicou "${prodTitle}"!`
+      : `${newlyPublished.length} novos produtos publicados no Quick Market!`;
+    triggerAppNotification(msg,'home');
+  }
+}
+
+function initFirestoreSync(){
+  const statusEl=document.getElementById('syncStatus');
+  if(!db || !window._fs){
+    if(statusEl)statusEl.innerText='● Modo local / offline';
+    return;
+  }
+  try{
+    const {collection,onSnapshot,query,orderBy}=window._fs;
+    const q=query(collection(db,"products"),orderBy("createdAt","desc"));
+    onSnapshot(q,(snapshot)=>{
+      const cloudList=[];
+      snapshot.forEach((docSnap)=>{
+        cloudList.push({docId:docSnap.id,...docSnap.data()});
+      });
+      products=cloudList;
+      purgeOldProductPhotos();
+      saveAll();
+      checkNewProductsNotification(products);
+      render();
+      renderAdmin();
+      if(statusEl)statusEl.innerText='● Online ('+cloudList.filter(p=>p.status!=='pendente'&&p.status!=='bloqueado'&&p.status!=='suspenso').length+')';
+    },()=>{
+      if(statusEl)statusEl.innerText='● Modo local';
+    });
+  }catch(e){
+    if(statusEl)statusEl.innerText='● Modo local';
+  }
+}
+
+async function purgeExpiredAds(){
+  const now=Date.now();
+  const expired=rotationAds.filter(ad=>Number(ad.expiresAt||0)<=now);
+  rotationAds=rotationAds.filter(ad=>Number(ad.expiresAt||0)>now && ad.src && !String(ad.src).startsWith('blob:'));
+
+  if(db && window._fs && expired.length){
+    for(const item of expired){
+      if(item.docId || (item.id && !String(item.id).startsWith('cld_'))){
+        try{
+          await window._fs.deleteDoc(window._fs.doc(db,"ads",String(item.docId||item.id)));
+        }catch(e){}
+      }
+    }
+  }
+  saveAll();
+}
+
+function checkNewAdsNotification(validAds){
+  const currentIds=new Set(validAds.map(a=>String(a.docId||a.id||a.src)));
+  if(!adsSnapshotReady){
+    seenAdIds=currentIds;
+    adsSnapshotReady=true;
+    return;
+  }
+  const newlyAdded=validAds.filter(a=>!seenAdIds.has(String(a.docId||a.id||a.src)));
+  seenAdIds=currentIds;
+  if(newlyAdded.length>0){
+    const first=newlyAdded[0];
+    const adLabel=first.title||'Novo anúncio em destaque';
+    const msg=newlyAdded.length===1
+      ? `Novo anúncio no ar: "${adLabel}"!`
+      : `${newlyAdded.length} novos anúncios no ar!`;
+    triggerAppNotification(msg,'home');
+  }
+}
+
+function initPublicAdsSync(){
+  purgeExpiredAds();
+  if(!db || !window._fs){
+    seenAdIds=new Set(rotationAds.map(a=>String(a.docId||a.id||a.src)));
+    adsSnapshotReady=true;
+    renderAdsAdmin();
+    scheduleNextLoopAd();
+    return;
+  }
+  try{
+    const {collection,onSnapshot,query,orderBy,deleteDoc,doc}=window._fs;
+    const q=query(collection(db,"ads"),orderBy("createdAt","desc"));
+    onSnapshot(q,(snapshot)=>{
+      const now=Date.now();
+      const validAds=[];
+      snapshot.forEach((docSnap)=>{
+        const data=docSnap.data();
+        const createdAt=Number(data.createdAt)||0;
+        const hardCapExpiry=createdAt>0 ? Math.min(Number(data.expiresAt||0), createdAt+MAX_AD_MS) : Number(data.expiresAt||0);
+        if(hardCapExpiry > now && data.src){
+          validAds.push({
+            id:docSnap.id,
+            docId:docSnap.id,
+            ...data,
+            expiresAt:hardCapExpiry
+          });
+        }else if(hardCapExpiry <= now){
+          deleteDoc(doc(db,"ads",docSnap.id)).catch(()=>{});
+        }
+      });
+      rotationAds=validAds;
+      if(currentRotIndex >= rotationAds.length)currentRotIndex=0;
+      saveAll();
+      checkNewAdsNotification(rotationAds);
+      renderAdsAdmin();
+      scheduleNextLoopAd();
+    },()=>{
+      renderAdsAdmin();
+      scheduleNextLoopAd();
+    });
+  }catch(e){
+    renderAdsAdmin();
+    scheduleNextLoopAd();
+  }
+}
+
+function fillCats(){
+  let h='';cats.forEach(c=>h+=`<div class="catItem" onclick="filterCat('${c[1]}')"><div style="font-size:26px">${c[0]}</div><div style="font-size:11px;font-weight:700">${c[1]}</div></div>`);
+  document.getElementById('catRow').innerHTML=h;
+  let o='<option value="">Escolhe categoria</option>';cats.forEach(c=>o+=`<option>${c[1]}</option>`);
+  document.getElementById('sCat').innerHTML=o;
+  document.getElementById('pCat').innerHTML='<option value="">Tipo do artigo *</option>'+cats.map(c=>`<option>${c[1]}</option>`).join('');
+}
+
+function filterCat(c){selCat=selCat===c?'':c;render()}
+
+function render(){
+  try{
+    let q=(document.getElementById('search').value||'').toLowerCase();
+    let list=products.filter(p=>p.status!=='pendente'&&p.status!=='bloqueado'&&p.status!=='suspenso');
+    if(selCat)list=list.filter(p=>p.cat===selCat);
+    if(q)list=list.filter(p=>((p.title||'')+' '+(p.desc||'')).toLowerCase().includes(q));
+    let h='';
+    if(!list.length)h='<div class="card">✨ Nenhum produto aprovado ainda. Seja o primeiro a publicar!</div>';
+    list.forEach((p,idx)=>{
+      let id=p.docId||p.id||(idx+1);
+      let lk=likes[p.title]||0;
+      let img=(Array.isArray(p.photos)&&p.photos[0])||p.photo||'';
+      let ph=(p.phone||'842835675').toString().replace(/\D/g,'');
+      let safeTitle=(p.title||'Produto').replace(/'/g,"\\'");
+      let priceNum=Number(p.price)||0;
+      h+=`<div class="card">
+        <b>${p.title||''}</b> <span style="background:#fef08a;color:#111;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:800">${p.cat||''}</span>
+        ${img?`<img src="${img}" onerror="this.style.display='none'" style="width:100%;max-height:280px;object-fit:cover;border-radius:14px;margin-top:10px;box-shadow:0 4px 12px #0002">`:''}
+        <p>${p.desc||''}</p>
+        <div class="price">${priceNum} MTS</div>
+        <button class="btnGold" onclick="addToCart('${id}','${safeTitle}',${priceNum},'${ph}')" style="width:100%;margin-top:8px">🛒 Adicionar ao Carrinho</button>
+        <div style="margin-top:8px">
+          <button class="btnG" onclick="likeProd('${safeTitle}')">❤️ Like (${lk})</button>
+          <button class="btnO" onclick="reportProductComplaint('${safeTitle}')">🚩 Denunciar / Reclamar</button>
+        </div>
+        <br>
+        <button class="btnG" onclick="window.open('https://wa.me/258${ph}','_blank')">💬 WhatsApp</button>
+        <button class="btnBlue" onclick="window.location.href='tel:${ph}'">📞 Chamada</button>
+        <button onclick="window.location.href='sms:${ph}'">✉️ SMS</button>
+      </div>`;
+    });
+    document.getElementById('products').innerHTML=h;
+  }catch(e){
+    document.getElementById('products').innerHTML='<div class="card">Início carregado. Sem produtos ainda.</div>';
+  }
+}
+
+function addToCart(id,title,price,phone){
+  let item=cart.find(x=>String(x.id)===String(id)&&x.title===title);
+  if(item){item.qty+=1}else{cart.push({id,title,price:Number(price)||0,phone:phone||'842835675',qty:1})}
+  orders.unshift({id:Date.now(),title,price:Number(price)||0,qty:1,phone:phone||'842835675',status:'Novo pedido',createdAt:new Date().toLocaleString()});
+  saveAll();updateCartBadge();renderSellerOrders();alert('Adicionado ao carrinho: '+title);
+}
+function updateCartBadge(){
+  let totalQty=cart.reduce((s,i)=>s+(i.qty||1),0);
+  document.getElementById('cartCount').innerText=totalQty;
+}
+function openCart(){renderCart();document.getElementById('cartModal').classList.remove('hidden')}
+function closeCart(){document.getElementById('cartModal').classList.add('hidden')}
+function changeCartQty(idx,delta){
+  if(!cart[idx])return;
+  cart[idx].qty=(cart[idx].qty||1)+delta;
+  if(cart[idx].qty<=0)cart.splice(idx,1);
+  saveAll();updateCartBadge();renderCart();
+}
+function clearCart(){cart=[];saveAll();updateCartBadge();renderCart()}
+function renderCart(){
+  let box=document.getElementById('cartItems');
+  if(!cart.length){
+    box.innerHTML='<p>O seu carrinho está vazio.</p>';
+    document.getElementById('cartTotal').innerText='Total: 0 MTS';
+    return;
+  }
+  let total=0;
+  box.innerHTML=cart.map((item,i)=>{
+    let sub=(Number(item.price)||0)*(item.qty||1);
+    total+=sub;
+    return `<div class="cartItem">
+      <div><b>${item.title}</b><br><small>${item.price} MTS x ${item.qty} = <b>${sub} MTS</b></small></div>
+      <div>
+        <button onclick="changeCartQty(${i},-1)" style="padding:4px 9px">-</button>
+        <button onclick="changeCartQty(${i},1)" style="padding:4px 9px">+</button>
+        <button class="btnR" onclick="changeCartQty(${i},-999)" style="padding:4px 8px">X</button>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('cartTotal').innerText='Total: '+total+' MTS';
+}
+function checkoutCart(){
+  if(!cart.length){alert('Carrinho vazio!');return}
+  let total=cart.reduce((s,i)=>s+(Number(i.price)||0)*(i.qty||1),0);
+  let linhas=cart.map(i=>`- ${i.title} (${i.qty}x) = ${(Number(i.price)||0)*(i.qty||1)} MTS`).join('%0A');
+  let targetPhone=cart[0].phone||'842835675';
+  orders.unshift({id:Date.now(),title:cart.map(i=>`${i.title} (${i.qty}x)`).join(', '),price:total,qty:cart.reduce((s,i)=>s+(i.qty||1),0),phone:targetPhone,status:'Enviado WhatsApp',createdAt:new Date().toLocaleString()});
+  saveAll();renderSellerOrders();
+  let msg=`Olá! Quero fazer este pedido no Quick Market:%0A${linhas}%0ATotal: ${total} MTS`;
+  window.open(`https://wa.me/258${targetPhone}?text=${msg}`,'_blank');
+}
+
+function renderSellerOrders(){
+  const box=document.getElementById('sellerOrdersList');
+  if(!box)return;
+  if(!orders.length){
+    box.innerHTML='<div class="msgSmall">Nenhum pedido registado ainda.</div>';
+    return;
+  }
+  box.innerHTML=orders.map(o=>`<div class="msgSmall">🛒 <b>${o.title}</b> — ${o.price} MTS <span class="badgePill st-ativo">${o.status}</span><br><small>Data: ${o.createdAt||''} | Tel: ${o.phone||''}</small></div>`).join('');
+}
+
+function addSellerComplaint(){
+  const inp=document.getElementById('complaintInput');
+  const txt=(inp.value||'').trim();
+  if(!txt)return;
+  complaints.unshift({id:Date.now(),text:txt,createdAt:new Date().toLocaleString()});
+  saveAll();inp.value='';renderSellerComplaints();
+  alert('Reclamação registada na aba Vender.');
+}
+
+function reportProductComplaint(prodTitle){
+  complaints.unshift({id:Date.now(),text:'Denúncia/Reclamação no produto: '+prodTitle,createdAt:new Date().toLocaleString()});
+  saveAll();renderSellerComplaints();
+  alert('Reclamação / denúncia enviada e registada.');
+}
+
+function claimActiveFee(){
+  const code=(document.getElementById('claimCodeInput').value||'').trim();
+  const issue=(document.getElementById('claimIssueInput').value||'').trim()||'Bloqueio de publicação ou troca de fotos dentro do prazo da taxa';
+  if(!code){
+    document.getElementById('claimStatusMsg').innerText='⚠️ Informa o código ou referência da taxa paga.';
+    return;
+  }
+  feeClaims.unshift({id:Date.now(),code,issue,status:'Liberado / Reivindicado',createdAt:new Date().toLocaleString()});
+  try{localStorage.setItem('qm_fee_unlocked','true')}catch(e){}
+  saveAll();
+  renderAdmin();
+  document.getElementById('claimStatusMsg').innerText='✅ Taxa reivindicada ('+code+'). Publicação e troca de fotos liberadas para uso!';
+}
+
+function renderSellerComplaints(){
+  const box=document.getElementById('sellerComplaintsList');
+  if(!box)return;
+  if(!complaints.length){
+    box.innerHTML='<div class="msgSmall">Nenhuma reclamação registada.</div>';
+    return;
+  }
+  box.innerHTML=complaints.map(c=>`<div class="msgSmall">🚩 <b>${c.text}</b><br><small>${c.createdAt||''}</small></div>`).join('');
+}
+
+function likeProd(t){likes[t]=(likes[t]||0)+1;saveAll();render()}
+function deleteMyProducts(){if(confirm('Tirar TODAS as tuas publicações locais?')){products=[];saveAll();render();renderAdmin();alert('Publicações tiradas')}}
+
+function openSellerRegister(){
+  ['loginBox','sellerBox','adminBox','paySection','donateSection','termsSection','supportSection','clientPopup'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+  document.getElementById('sellerRegisterBox').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function openAdminArea(){
+  ['loginBox','sellerBox','sellerRegisterBox','paySection','donateSection','termsSection','supportSection','clientPopup'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+  document.getElementById('adminBox').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function showNav(n){
+  document.getElementById('adminBox').classList.add('hidden');
+  document.getElementById('sellerRegisterBox').classList.add('hidden');
+  ['loginBox','sellerBox','paySection','donateSection','termsSection','supportSection'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+  if(n==='home')document.getElementById('loginBox').classList.remove('hidden');
+  if(n==='seller'){document.getElementById('sellerBox').classList.remove('hidden');renderSellerOrders();renderSellerComplaints();}
+  if(n==='pay')document.getElementById('paySection').classList.remove('hidden');
+  if(n==='donate')document.getElementById('donateSection').classList.remove('hidden');
+  if(n==='terms'){document.getElementById('termsSection').classList.remove('hidden');window._termsRead=true}
+  if(n==='support')document.getElementById('supportSection').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+function showSection(id){
+  document.getElementById('adminBox').classList.add('hidden');
+  document.getElementById(id).classList.remove('hidden');
+  window.scrollTo(0,document.getElementById(id).offsetTop-165);
+}
+function hideSections(){['termsSection','supportSection','paySection','donateSection','sellerRegisterBox'].forEach(id=>document.getElementById(id).classList.add('hidden'))}
+function hideNotif(){document.getElementById('notifPop').classList.remove('show')}
+function openClientPopup(){
+  ['loginBox','sellerBox','sellerRegisterBox','adminBox'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+  document.getElementById('clientPopup').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+function loginClient(){
+  if(!document.getElementById('acceptTermsClient').checked||!window._termsRead){document.getElementById('clientMsg').innerText='Abre e lê os Termos e aceita antes de cadastrar';return}
+  let n=document.getElementById('cName').value.trim(),p=document.getElementById('cPhone').value.trim().replace(/\D/g,'');
+  if(!n||n.split(' ').length<2){document.getElementById('clientMsg').innerText='Escreve nome completo';return}
+  if(p.length!==9){document.getElementById('clientMsg').innerText='Número tem que ter 9 dígitos, válido';return}
+  clients.push({id:Date.now(),name:n,phone:p,status:'ativo'});
+  try{localStorage.setItem('qm_client',JSON.stringify({name:n,phone:p}))}catch(e){}
+  saveAll();renderAdmin();
+  document.getElementById('clientMsg').innerText='✅ Cadastrado!';
+  document.getElementById('clientPopup').classList.add('hidden');
+  document.getElementById('loginBox').classList.remove('hidden');
+  let b=document.getElementById('clientBtnTop');b.innerHTML='✅<br>Cadastrado';b.style.background='#16a34a';
+}
+function submitSeller(){
+  if(!document.getElementById('acceptTerms').checked||!window._termsRead){alert('Abre e lê os Termos e aceita antes de cadastrar');return}
+  let s={id:Date.now(),name:document.getElementById('sName').value.trim(),store:document.getElementById('sStore').value.trim(),phone:document.getElementById('sPhone').value.trim(),wa:document.getElementById('sWA').value.trim(),bi:document.getElementById('sBI').value.trim(),hasStore:document.getElementById('sHasStore').value,addr:document.getElementById('sExactAddr').value.trim(),banca:document.getElementById('sBancaLocal').value.trim(),bairro:document.getElementById('sBairro').value.trim(),cat:document.getElementById('sCat').value,taxa:document.getElementById('sTaxa').value,status:'pendente',createdAt:Date.now()};
+  if(!s.name||!s.store||!s.phone||!s.bi||!s.cat){document.getElementById('sellerMsg').innerText='Preenche todos os *';return}
+  sellers.push(s);saveAll();
+  document.getElementById('sellerRegisterBox').classList.add('hidden');
+  document.getElementById('sellerBox').classList.remove('hidden');
+  document.getElementById('sellerAlbum').classList.remove('hidden');
+  document.getElementById('albumContent').innerHTML=`<div style="border:2px solid #c9a227;border-radius:14px;padding:12px;text-align:center"><b>📁 ${s.store}</b><br>${s.name} - ${s.phone}<br><span style="background:#fef08a;color:#111;padding:5px 10px;border-radius:10px;font-weight:900">⏳ À espera da aprovação</span></div>`;
+  renderAdmin();
+}
+function countDesc(){document.getElementById('descCount').innerText=document.getElementById('pDesc').value.length+' / 150 caracteres'}
+
+function addPhotos(e){
+  let files=[...e.target.files].slice(0,6-photos.length);
+  files.forEach(f=>{
+    let r=new FileReader();
+    r.onload=ev=>{
+      let img=new Image();
+      img.onload=()=>{
+        let c=document.createElement('canvas');
+        let max=420;
+        let w=img.width,h=img.height;
+        if(w>max){h=h*max/w;w=max}
+        c.width=w;c.height=h;
+        c.getContext('2d').drawImage(img,0,0,w,h);
+        if(photos.length<6){
+          photos.push(c.toDataURL('image/jpeg',0.5));
+          drawPhotos();
+        }
+      };
+      img.src=ev.target.result;
+    };
+    r.readAsDataURL(f);
+  });
+  e.target.value='';
+}
+function drawPhotos(){document.getElementById('photoGrid').innerHTML=photos.slice(0,6).map((p,i)=>`<div style="position:relative"><img src="${p}" style="width:100%;height:84px;object-fit:cover;border-radius:12px"><button onclick="photos.splice(${i},1);drawPhotos()" style="position:absolute;top:2px;right:2px;background:red;color:#fff;padding:2px 7px">X</button></div>`).join('');document.getElementById('gridInfo').innerText=Math.min(photos.length,6)+' / 6 fotos'}
+
+function handlePubProof(e){
+  const f=e.target.files[0];
+  if(!f){pubProofData='';document.getElementById('pubProofStatus').innerText='Nenhum comprovativo anexado';return}
+  const r=new FileReader();
+  r.onload=ev=>{
+    pubProofData=ev.target.result;
+    document.getElementById('pubProofStatus').innerText='✅ Comprovativo anexado: '+f.name;
+  };
+  r.readAsDataURL(f);
+}
+
+async function publishProductCORRECT(){
+  let t=document.getElementById('pTitle').value.trim(),c=document.getElementById('pCat').value,pr=document.getElementById('pPrice').value,d=document.getElementById('pDesc').value.trim();
+  let proofCode=document.getElementById('pubProofCode').value.trim();
+  if(!t||!c||!pr||!d){document.getElementById('publishMsg').innerText='Preenche tudo *';return}
+  if(photos.length===0){document.getElementById('publishMsg').innerText='Adiciona pelo menos 1 foto (máx. 6)';return}
+  if(!proofCode || !pubProofData){
+    document.getElementById('publishMsg').innerText='❌ Obrigatório anexar o comprovativo de pagamento das taxas (código/referência + foto/screenshot) antes de enviar.';
+    return;
+  }
+  const safePhotos=photos.slice(0,6);
+  document.getElementById('publishMsg').innerText='⏳ A enviar...';
+  let sellerName=document.getElementById('sName').value.trim()||'Vendedor';
+  let p={
+    id:Date.now(),
+    title:t,
+    cat:c,
+    price:Number(pr)||0,
+    desc:d,
+    photo:safePhotos[0],
+    photos:safePhotos,
+    proofCode,
+    proofImage:pubProofData,
+    phone:document.getElementById('sPhone').value||document.getElementById('sWA').value||'842835675',
+    status:'pendente',
+    seller:sellerName,
+    createdAt:Date.now()
+  };
+  payments.push({code:proofCode,renda:document.getElementById('sTaxa').value==='15'?'alta':'baixa',days:1,total:Number(document.getElementById('sTaxa').value)||10,msg:'Comprovativo de publicação: '+t,proofImage:pubProofData,status:'pendente'});
+  let savedCloud=false;
+  try{
+    if(db && window._fs){
+      await window._fs.addDoc(window._fs.collection(db,"products"),p);
+      savedCloud=true;
+    }
+  }catch(e){
+    savedCloud=false;
+  }
+  if(!savedCloud){
+    products.unshift(p);
+    seenProdIds.add(String(p.id));
+    triggerAppNotification(`${sellerName} publicou "${t}"!`,'home');
+  }
+  saveAll();
+  render();
+  renderAdmin();
+  photos=[];pubProofData='';drawPhotos();
+  document.getElementById('pTitle').value='';document.getElementById('pPrice').value='';document.getElementById('pDesc').value='';
+  document.getElementById('pubProofCode').value='';document.getElementById('pubProofFile').value='';
+  document.getElementById('pubProofStatus').innerText='Nenhum comprovativo anexado';
+  countDesc();
+  document.getElementById('publishMsg').innerText=savedCloud?'✅ Comprovativo validado e enviado para aprovação do ADM (Online).':'✅ Comprovativo validado e guardado para aprovação do ADM.';
+}
+
+function destroyAdmCredentials(){
+  const pinInput=document.getElementById('adminPin');
+  const tkInput=document.getElementById('adminToken');
+  if(pinInput){pinInput.value='';pinInput.setAttribute('value','');}
+  if(tkInput){tkInput.value='';tkInput.setAttribute('value','');}
+  ['oldPin','newPin','newPin2'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.value='';
+  });
+}
+
+function adminLogin(){
+  let pin=document.getElementById('adminPin').value,tk=document.getElementById('adminToken').value;
+  if(pin.length!==12||tk.length!==12){document.getElementById('adminMsg').innerText='PIN e TOKEN têm que ter 12 dígitos';return}
+  if(pin===ADM_PIN&&tk===ADM_TOKEN){
+    admLogged=true;
+    destroyAdmCredentials();
+    document.getElementById('adminPanel').classList.remove('hidden');
+    document.getElementById('adminMsg').innerText='✅ Bem-vindo ADM MBM (PIN destruído do campo após login)';
+    renderAdmin();
+  }else{
+    document.getElementById('adminMsg').innerText='❌ PIN ou TOKEN errado';
+  }
+}
+
+function adminLogout(){
+  admLogged=false;
+  pinUnlocked=false;
+  destroyAdmCredentials();
+  document.getElementById('changePinBox').classList.add('hidden');
+  document.getElementById('adminPanel').classList.add('hidden');
+  document.getElementById('adminMsg').innerText='🛡️ Logout efetuado: PIN e credenciais destruídos.';
+}
+
+function changePin(){
+  if(!admLogged){document.getElementById('pinChangeMsg').innerText='Faz login como ADM primeiro';return}
+  let o=document.getElementById('oldPin').value,n=document.getElementById('newPin').value,n2=document.getElementById('newPin2').value;
+  if(o!==ADM_PIN){document.getElementById('pinChangeMsg').innerText='PIN antigo errado';return}
+  if(n.length!==12||n!==n2){document.getElementById('pinChangeMsg').innerText='Novo PIN tem que ter 12 dígitos e confirmar igual';return}
+  ADM_PIN=n;try{localStorage.setItem('qm_adm_pin',n)}catch(e){}
+  destroyAdmCredentials();
+  document.getElementById('pinChangeMsg').innerText='✅ PIN trocado e limpo! Clica 3x na faixa discreta para bloquear de novo.';
+}
+
+function toggleAdmBlock(id){
+  const el=document.getElementById(id);
+  if(el)el.classList.toggle('hidden');
+}
+
+function openSellerGeneralList(){
+  const el=document.getElementById('admGeneralSellersBlock');
+  el.classList.remove('hidden');
+  renderGeneralSellersList();
+  el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function renderGeneralSellersList(){
+  const box=document.getElementById('generalSellersList');
+  if(!box)return;
+  if(!sellers.length){
+    box.innerHTML='<div class="msgSmall">Nenhum vendedor cadastrado no APP ainda.</div>';
+    return;
+  }
+  box.innerHTML=sellers.map((s,i)=>{
+    const realName=s.name||'Sem nome registado';
+    const st=s.status||'pendente';
+    return `<div class="msgSmall">
+      <b>#${i+1} — ${realName}</b> (Loja: ${s.store||'-'}) • Tel: ${s.phone||'-'} <span class="badgePill st-${st}">${st.toUpperCase()}</span>
+    </div>`;
+  }).join('');
+}
+
+function selectCakeTab(statusName){
+  currentCakeTab=statusName;
+  ['aprovado','suspenso','bloqueado'].forEach(k=>{
+    const btn=document.getElementById('cakeTab'+k.charAt(0).toUpperCase()+k.slice(1));
+    if(btn)btn.classList.toggle('active',k===statusName);
+  });
+  renderCakeList();
+}
+
+function renderCakeList(){
+  const box=document.getElementById('cakeListContent');
+  if(!box)return;
+  const matchedSellers=sellers.filter(s=>(s.status||'pendente')===currentCakeTab);
+  const matchedProds=products.filter(p=>(p.status||'pendente')===currentCakeTab);
+  let html='';
+  if(matchedSellers.length){
+    html+='<b>Vendedores ('+currentCakeTab+'):</b>'+matchedSellers.map(s=>`<div class="msgSmall">🏪 <b>${s.name||'Vendedor'}</b> — ${s.store||''} (${s.phone||''})</div>`).join('');
+  }
+  if(matchedProds.length){
+    html+='<b>Publicações ('+currentCakeTab+'):</b>'+matchedProds.map(p=>`<div class="msgSmall">📦 <b>${p.title||'Produto'}</b> — ${Number(p.price)||0} MTS (${p.seller||''})</div>`).join('');
+  }
+  if(!html)html=`<div class="msgSmall">Nenhum registo em "${currentCakeTab}".</div>`;
+  box.innerHTML=html;
+}
+
+function renderAdmin(){
+  try{
+    let allProds=products;
+    document.getElementById('pendingList').innerHTML=allProds.length?allProds.map((p)=>{
+      let key=p.docId||String(p.id)||p.title||'';
+      let safeKey=String(key).replace(/'/g,"\\'");
+      let isDoc=p.docId?'true':'false';
+      let st=p.status||'pendente';
+      let photoCount=Array.isArray(p.photos)?p.photos.length:(p.photo?1:0);
+      return `<div class="msgSmall">
+        <b>${p.title||'Sem título'}</b> - ${Number(p.price)||0} MTS <span class="badgePill st-${st}">${st.toUpperCase()}</span><br>
+        <small>Fotos ativas: ${photoCount}/6 | Comprovativo: ${p.proofCode||'Sim'}</small><br>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+          <button class="btnG" onclick="updateProdStatus('${safeKey}',${isDoc},'aprovado')" style="padding:6px 10px;font-size:12px">✅ APROVAR</button>
+          <button class="btnW" onclick="updateProdStatus('${safeKey}',${isDoc},'suspenso')" style="padding:6px 10px;font-size:12px">⏸️ SUSPENDER</button>
+          <button class="btnR" onclick="updateProdStatus('${safeKey}',${isDoc},'bloqueado')" style="padding:6px 10px;font-size:12px">🚫 BLOQUEAR</button>
+          <button style="background:#111;color:#fff;padding:6px 10px;font-size:12px" onclick="removeProdAdm('${safeKey}',${isDoc},true)">🗑️ APAGAR DEFINITIVO</button>
+        </div>
+      </div>`;
+    }).join(''):'Nenhuma publicação';
+
+    document.getElementById('pending').innerHTML=sellers.length?sellers.map((s,i)=>{
+      let st=s.status||'pendente';
+      return `<div class="msgSmall">
+        <b>${s.name||'Vendedor'}</b> — Loja: ${s.store||'Loja'} (${s.phone||''}) <span class="badgePill st-${st}">${st.toUpperCase()}</span><br>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+          <button class="btnG" onclick="approveSeller(${i})" style="padding:6px 10px;font-size:12px">✅ Aprovar</button>
+          <button class="btnW" onclick="suspendSeller(${i})" style="padding:6px 10px;font-size:12px">⏸️ Suspender</button>
+          <button class="btnR" onclick="blockSeller(${i})" style="padding:6px 10px;font-size:12px">🚫 Bloquear</button>
+          <button style="background:#111;color:#fff;padding:6px 10px;font-size:12px" onclick="deleteSellerDef(${i})">🗑️ Apagar Definitivo</button>
+        </div>
+      </div>`;
+    }).join(''):'Nenhum vendedor';
+
+    document.getElementById('clientsAdminList').innerHTML=clients.length?clients.map((c,i)=>{
+      let st=c.status||'ativo';
+      return `<div class="msgSmall">
+        <b>${c.name||'Cliente'}</b> - ${c.phone||''} <span class="badgePill st-${st}">${st.toUpperCase()}</span><br>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+          <button class="btnW" onclick="suspendClient(${i})" style="padding:6px 10px;font-size:12px">⏸️ Suspender</button>
+          <button class="btnR" onclick="blockClient(${i})" style="padding:6px 10px;font-size:12px">🚫 Bloquear Má-Fé</button>
+          <button style="background:#111;color:#fff;padding:6px 10px;font-size:12px" onclick="deleteClientDef(${i})">🗑️ Apagar Definitivo</button>
+        </div>
+      </div>`;
+    }).join(''):'Nenhum cliente cadastrado';
+
+    let payHtml=payments.length?payments.map((x,i)=>`<div class="msgSmall">${x.code} - ${x.renda} - ${x.days} dias - ${x.total} MTS <span class="badgePill st-${x.status==='confirmado'?'aprovado':'pendente'}">${(x.status||'pendente').toUpperCase()}</span><br><button class="btnG" onclick="approvePay(${i})">✅ Confirmar</button></div>`).join(''):'Nenhum pagamento';
+    if(feeClaims.length){
+      payHtml+='<b>Reivindicações de Taxa:</b>'+feeClaims.map(fc=>`<div class="msgSmall">🛡️ Código: <b>${fc.code}</b> — ${fc.issue} <span class="badgePill st-aprovado">${fc.status}</span></div>`).join('');
+    }
+    document.getElementById('payments').innerHTML=payHtml;
+
+    document.getElementById('payCodesList').innerHTML=payments.length?payments.map(x=>`<div class="msgSmall">🎫 ${x.code} - ${x.total} MTS</div>`).join(''):'Sem códigos';
+    document.getElementById('msgList').innerHTML=msgs.map(m=>`<div class="msgSmall">${m.text}</div>`).join('');
+
+    let mo=document.getElementById('msgTo');
+    if(mo){
+      mo.innerHTML='<option value="">Escolhe vendedor pelo nome verdadeiro...</option>'+sellers.map((s,idx)=>`<option value="${s.name||'Vendedor '+(idx+1)}">${s.name||'Vendedor '+(idx+1)} (${s.store||'Loja'})</option>`).join('');
+    }
+
+    renderGeneralSellersList();
+    renderCakeList();
+    renderAdsAdmin();
+  }catch(e){}
+}
+
+async function updateProdStatus(key,isDoc,newStatus){
+  if(isDoc && db && window._fs){
+    try{
+      await window._fs.updateDoc(window._fs.doc(db,"products",key),{status:newStatus});
+      return;
+    }catch(e){}
+  }
+  let p=products.find(x=>(x.docId||String(x.id)||x.title)===key);
+  if(p){
+    p.status=newStatus;
+    if(newStatus==='aprovado'){
+      seenProdIds.add(String(p.docId||p.id||p.title));
+      triggerAppNotification(`${p.seller||'Vendedor'} publicou "${p.title||'novo produto'}"!`,'home');
+    }
+  }
+  saveAll();render();renderAdmin();
+}
+
+async function removeProdAdm(key,isDoc,askConfirm=false){
+  if(askConfirm&&!confirm('Apagar DEFINITIVO esta publicação?'))return;
+  if(isDoc && db && window._fs){
+    try{
+      await window._fs.deleteDoc(window._fs.doc(db,"products",key));
+      return;
+    }catch(e){}
+  }
+  products=products.filter(x=>(x.docId||String(x.id)||x.title)!==key);
+  saveAll();render();renderAdmin();
+}
+
+function approveSeller(i){if(!sellers[i])return;sellers[i].status='aprovado';saveAll();renderAdmin();let a=document.getElementById('albumContent');if(a)a.innerHTML=`<div style="border:2px solid #16a34a;border-radius:14px;padding:12px;text-align:center"><b>📁 ${sellers[i].store}</b> (${sellers[i].name})<br><span style="background:#bbf7d0;color:#111;padding:5px 10px;border-radius:10px;font-weight:900">✅ Aprovado e Publicado</span></div>`;alert('Vendedor aprovado')}
+function suspendSeller(i){if(!sellers[i])return;sellers[i].status='suspenso';saveAll();renderAdmin();alert('Vendedor suspenso')}
+function blockSeller(i){if(!sellers[i])return;sellers[i].status='bloqueado';saveAll();renderAdmin();alert('Vendedor bloqueado')}
+function deleteSellerDef(i){if(!sellers[i])return;if(!confirm('Apagar DEFINITIVO o perfil/cadastro deste vendedor?'))return;sellers.splice(i,1);saveAll();renderAdmin();alert('Cadastro de vendedor apagado definitivamente')}
+
+function suspendClient(i){if(!clients[i])return;clients[i].status='suspenso';saveAll();renderAdmin();alert('Cliente suspenso')}
+function blockClient(i){if(!clients[i])return;clients[i].status='bloqueado';saveAll();renderAdmin();alert('Cliente bloqueado por má-fé')}
+function deleteClientDef(i){if(!clients[i])return;if(!confirm('Apagar DEFINITIVO o cadastro deste cliente?'))return;clients.splice(i,1);saveAll();renderAdmin();alert('Cadastro de cliente apagado definitivamente')}
+
+function approvePay(i){payments[i].status='confirmado';saveAll();renderAdmin();alert('Pagamento confirmado')}
+function openAssign(seal){currentSeal=seal;document.getElementById('assignBox').classList.remove('hidden')}
+function showAssignList(t){let list=t==='cliente'?clients:sellers;document.getElementById('assignList').innerHTML=list.length?list.map((x)=>`<div class="msgSmall">${x.name||x.store} - ${x.phone} <button class="btnG" onclick="alert('Selo ${currentSeal} MBM atribuído')">🏅 Atribuir ${currentSeal}</button></div>`).join(''):'Nenhum cadastrado ainda'}
+function sendBroadcast(){let t=document.getElementById('broadcastMsg').value.trim();if(!t)return;msgs.push({text:'📢 Para Todos: '+t});saveAll();renderAdmin();triggerAppNotification('Aviso da administração: '+t,'home');alert('Enviado para todos');document.getElementById('broadcastMsg').value=''}
+function sendIndividual(){let to=document.getElementById('msgTo').value,t=document.getElementById('msgIndividual').value.trim();if(!to||!t)return;msgs.push({text:'💬 Para '+to+': '+t});saveAll();renderAdmin();alert('Enviado individual para '+to);document.getElementById('msgIndividual').value=''}
+
+function setBubbleVisible(vis){
+  if(!admLogged){alert('Apenas o ADM autenticado pode gerir a telinha de anúncios.');return}
+  bubbleVisible=Boolean(vis);
+  saveAll();
+  applyBubbleVisibility();
+  renderLoopBubbleMedia();
+}
+
+function applyBubbleVisibility(){
+  const b=document.getElementById('adBubble');
+  if(!b)return;
+  b.classList.toggle('hidden',!bubbleVisible);
+}
+
+function getAllActiveAds(){
+  const now=Date.now();
+  rotationAds=rotationAds.filter(ad=>{
+    const createdAt=Number(ad.createdAt)||0;
+    const capExpiry=createdAt>0 ? Math.min(Number(ad.expiresAt||0), createdAt+MAX_AD_MS) : Number(ad.expiresAt||0);
+    return capExpiry > now && ad.src && !String(ad.src).startsWith('blob:');
+  });
+  saveAll();
+  return rotationAds;
+}
+
+function syncMuteButtonLabel(){
+  const btn=document.getElementById('adMuteToggleBtn');
+  const vid=document.getElementById('adBubbleVideo');
+  if(vid)vid.muted=bubbleMuted;
+  if(btn)btn.innerText=bubbleMuted?'🔇 Mute':'🔊 Som';
+}
+
+function toggleBubbleMute(){
+  bubbleMuted=!bubbleMuted;
+  saveAll();
+  syncMuteButtonLabel();
+}
+
+function renderLoopBubbleMedia(){
+  const active=getAllActiveAds();
+  const lbl=document.getElementById('adBubbleLabel');
+  const vid=document.getElementById('adBubbleVideo');
+  const img=document.getElementById('adBubbleImage');
+  const empty=document.getElementById('adBubbleEmpty');
+
+  syncMuteButtonLabel();
+
+  if(!active.length){
+    if(lbl)lbl.innerText='📢 Loop 24/24';
+    if(vid){vid.style.display='none';vid.pause();vid.removeAttribute('src');vid.dataset.activeAdId='';}
+    if(img){img.style.display='none';img.removeAttribute('src');}
+    if(empty)empty.style.display='block';
+    return;
+  }
+
+  const ad=active[currentRotIndex % active.length];
+  if(lbl)lbl.innerText='📢 '+(ad.title||'ANÚNCIO')+' ('+(ad.days||1)+'d)';
+  if(empty)empty.style.display='none';
+
+  if(ad.isVideo){
+    if(img){img.style.display='none';img.removeAttribute('src');}
+    if(vid){
+      if(vid.dataset.activeAdId!==String(ad.id)){
+        vid.src=ad.src;
+        vid.dataset.activeAdId=String(ad.id);
+      }
+      vid.style.display='block';
+      vid.loop=true;
+      vid.muted=bubbleMuted;
+      vid.play().catch(()=>{});
+    }
+  }else{
+    if(vid){vid.style.display='none';vid.pause();vid.removeAttribute('src');vid.dataset.activeAdId='';}
+    if(img){
+      img.src=ad.src;
+      img.style.display='block';
+    }
+  }
+}
+
+function scheduleNextLoopAd(){
+  if(loopCycleTimer){clearTimeout(loopCycleTimer);loopCycleTimer=null;}
+  const active=getAllActiveAds();
+  if(!active.length){
+    renderLoopBubbleMedia();
+    loopCycleTimer=setTimeout(scheduleNextLoopAd,5000);
+    return;
+  }
+  renderLoopBubbleMedia();
+  const ad=active[currentRotIndex % active.length];
+  const cycleMs=Math.max(5,(Number(ad.secs)||30))*1000;
+  loopCycleTimer=setTimeout(()=>{
+    const updated=getAllActiveAds();
+    if(updated.length>0){
+      currentRotIndex=(currentRotIndex+1)%updated.length;
+    }else{
+      currentRotIndex=0;
+    }
+    scheduleNextLoopAd();
+  },cycleMs);
+}
+
+function formatFileMB(bytes){
+  return (bytes/(1024*1024)).toFixed(2)+' MB';
+}
+
+function stageAdFile(e){
+  const f=e.target.files && e.target.files[0];
+  const infoEl=document.getElementById('selectedAdFileInfo');
+  const statusBox=document.getElementById('adUploadStatus');
+  if(!f){
+    stagedAdFile=null;
+    if(infoEl)infoEl.innerText='Nenhum ficheiro carregado (máx. 40 MB vídeo / 8 MB imagem)';
+    return;
+  }
+  const isVideo=f.type.startsWith('video/');
+  const isImage=f.type.startsWith('image/');
+  if(!isVideo && !isImage){
+    stagedAdFile=null;
+    e.target.value='';
+    if(infoEl)infoEl.innerText='❌ Formato inválido. Escolhe um vídeo ou imagem.';
+    return;
+  }
+  const maxBytes=isVideo?MAX_VIDEO_BYTES:MAX_IMAGE_BYTES;
+  if(f.size>maxBytes){
+    stagedAdFile=null;
+    e.target.value='';
+    const limitLabel=isVideo?'40 MB':'8 MB';
+    if(infoEl)infoEl.innerText=`❌ Ficheiro muito grande (${formatFileMB(f.size)}). Limite: ${limitLabel}.`;
+    if(statusBox)statusBox.innerText='⚠️ Reduz o tamanho do ficheiro para não travar o upload.';
+    return;
+  }
+  stagedAdFile=f;
+  const titleInp=document.getElementById('adTitle');
+  if(titleInp && !titleInp.value.trim()){
+    titleInp.value=f.name.replace(/\.[^/.]+$/,'');
+  }
+  if(infoEl){
+    infoEl.innerText=`✅ Carregado: ${f.name} (${isVideo?'Vídeo':'Imagem'} • ${formatFileMB(f.size)}). Preenche os campos e clica em "3. ENVIAR ANÚNCIO".`;
+  }
+  if(statusBox)statusBox.innerText='';
+}
+
+function clearStagedAd(){
+  stagedAdFile=null;
+  const fileInp=document.getElementById('adFile');
+  const infoEl=document.getElementById('selectedAdFileInfo');
+  const statusBox=document.getElementById('adUploadStatus');
+  if(fileInp)fileInp.value='';
+  if(document.getElementById('adTitle'))document.getElementById('adTitle').value='';
+  if(infoEl)infoEl.innerText='Nenhum ficheiro carregado (máx. 40 MB vídeo / 8 MB imagem)';
+  if(statusBox)statusBox.innerText='';
+}
+
+async function submitStagedAd(){
+  if(isUploadingAd)return;
+  if(!admLogged){
+    alert('Apenas o ADM autenticado pode lançar anúncios.');
+    return;
+  }
+  if(!stagedAdFile){
+    alert('Primeiro clica em "1. CARREGAR VÍDEO / IMAGEM" e escolhe o ficheiro.');
+    return;
+  }
+
+  const f=stagedAdFile;
+  const title=(document.getElementById('adTitle').value||'').trim()||f.name;
+  const phone=(document.getElementById('adPhone').value||'842835675').replace(/\D/g,'')||'842835675';
+  const secs=Number(document.getElementById('adSecs').value)||30;
+  const safeDays=Math.min(MAX_AD_DAYS,Math.max(1,Number(document.getElementById('adDays').value)||7));
+  const durationMs=Math.min(MAX_AD_MS,safeDays*24*60*60*1000);
+  const isVideo=f.type.startsWith('video/');
+  const resourceType=isVideo?'video':'image';
+  const statusBox=document.getElementById('adUploadStatus');
+  const submitBtn=document.getElementById('submitAdBtn');
+
+  if(!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_UPLOAD_PRESET){
+    if(statusBox)statusBox.innerText='❌ Cloud name ou Upload Preset não configurados.';
+    return;
+  }
+
+  isUploadingAd=true;
+  if(submitBtn)submitBtn.disabled=true;
+  if(statusBox){
+    statusBox.innerText=`☁️ A enviar "${title}" (${formatFileMB(f.size)})...`;
+  }
+
+  const timeoutMs=isVideo?90000:30000;
+  const controller=new AbortController();
+  const abortTimer=setTimeout(()=>controller.abort(),timeoutMs);
+
+  try{
+    const formData=new FormData();
+    formData.append('file',f);
+    formData.append('upload_preset',CLOUDINARY_UPLOAD_PRESET);
+    formData.append('tags',`quick-market-ad,days-${safeDays}`);
+
+    const cloudUrl=`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/${resourceType}/upload`;
+    const res=await fetch(cloudUrl,{method:'POST',body:formData,signal:controller.signal});
+    const cloudJson=await res.json().catch(()=>({}));
+
+    if(!res.ok){
+      const detalhe=(cloudJson && cloudJson.error && cloudJson.error.message) || `Status ${res.status}`;
+      throw new Error(detalhe);
+    }
+
+    const now=Date.now();
+    const adObj={
+      title,
+      phone,
+      secs,
+      days:safeDays,
+      isVideo,
+      resourceType,
+      src:cloudJson.secure_url,
+      publicId:cloudJson.public_id||'',
+      createdAt:now,
+      expiresAt:now+durationMs
+    };
+
+    if(db && window._fs){
+      const docRef=await window._fs.addDoc(window._fs.collection(db,"ads"),adObj);
+      adObj.id=docRef.id;
+      adObj.docId=docRef.id;
+      seenAdIds.add(String(docRef.id));
+    }else{
+      adObj.id='cld_'+now+'_'+Math.random().toString(36).slice(2,6);
+      seenAdIds.add(String(adObj.id));
+      rotationAds.unshift(adObj);
+      saveAll();
+      renderAdsAdmin();
+      scheduleNextLoopAd();
+    }
+
+    triggerAppNotification(`Novo anúncio no ar: "${title}"!`,'home');
+    currentRotIndex=0;
+    clearStagedAd();
+    if(statusBox){
+      statusBox.innerText=`✅ Publicado por ${safeDays} dia(s) (auto-destrói após o prazo / máx. 7 dias).`;
+    }
+  }catch(err){
+    const msg=err && err.name==='AbortError'
+      ? 'Tempo esgotado no envio do ficheiro. Verifica a ligação ou usa um vídeo mais leve.'
+      : (err && err.message ? err.message : String(err));
+    if(statusBox){
+      statusBox.innerText='❌ Detalhe do erro: '+msg;
+    }
+  }finally{
+    clearTimeout(abortTimer);
+    isUploadingAd=false;
+    if(submitBtn)submitBtn.disabled=false;
+  }
+}
+
+function renderAdsAdmin(){
+  const active=getAllActiveAds();
+  const el=document.getElementById('adsList');
+  if(!el)return;
+  if(!active.length){
+    el.innerHTML='<div class="msgSmall">Nenhum anúncio ativo no loop no momento.</div>';
+    return;
+  }
+  el.innerHTML=active.map((a)=>{
+    let remHrs=Math.max(0,((Number(a.expiresAt)-Date.now())/3600000)).toFixed(1);
+    let safeId=String(a.id||'').replace(/'/g,"\\'");
+    return `<div class="msgSmall">
+      📢 <b>${a.title}</b> (Loop ${a.days||1}d • ${a.secs}s) — Restam <b>${remHrs}h</b> • Tel: ${a.phone||'842835675'}<br>
+      <button class="btnR" onclick="destroyAdNow('${safeId}')" style="padding:6px 10px;font-size:12px;margin-top:6px">🗑️ Remover</button>
+    </div>`;
+  }).join('');
+}
+
+async function destroyAdNow(id){
+  if(db && window._fs && id && !String(id).startsWith('cld_')){
+    try{
+      await window._fs.deleteDoc(window._fs.doc(db,"ads",String(id)));
+    }catch(e){}
+  }
+  rotationAds=rotationAds.filter(x=>String(x.id)!==String(id)&&String(x.docId)!==String(id));
+  saveAll();
+  renderAdsAdmin();
+  scheduleNextLoopAd();
+}
+
+function toggleBonusList(){document.getElementById('bonusList').classList.toggle('hidden')}
+function setBonusMode(m){bonusMode=m;let br=document.getElementById('bonusRows');if(m==='todos'){br.innerHTML='<p>🌍 Vai dar para TODOS os vendedores</p>'}else{br.innerHTML=sellers.map((s,i)=>`<label><input type="checkbox" class="bonusChk" value="${i}" style="width:auto"> ${s.name||s.store} (${s.store})</label><br>`).join('')||'Nenhum vendedor'}}
+function giveFreeDays(){let d=document.getElementById('bonusDays').value;if(bonusMode==='todos'){document.getElementById('bonusMsg').innerText='✅ '+d+' dias grátis para TODOS autorizados'}else{let sel=document.querySelectorAll('.bonusChk:checked').length;document.getElementById('bonusMsg').innerText='✅ '+d+' dias grátis para '+sel+' vendedor(es) selecionado(s)'}}
+function selectRenda(r){selRenda=r;calcPay()}
+function selectDays(d,el){selDays=d;document.querySelectorAll('.payOpt').forEach(b=>b.style.background='#eee');if(el)el.style.background='#bbf7d0';calcPay()}
+function calcPay(){if(!selRenda||!selDays)return;let per=selRenda==='baixa'?10:15;let total=per*selDays;if(selDays===7)total=selRenda==='baixa'?45:95;if(selDays===14)total=selRenda==='baixa'?85:190;if(selDays===30)total=selRenda==='baixa'?180:390;let code='QM-'+Math.floor(1000+Math.random()*9000)+'-'+Date.now().toString().slice(-4);document.getElementById('payTotal').innerText='Total: '+total+' MTS | '+selRenda+' | '+selDays+' dias | Domingo grátis';document.getElementById('autoCode').value=code;document.getElementById('autoDesc').innerText='Código gerado sozinho. Guarda.';window._payTotal=total;window._payCode=code}
+function copyNum(n){if(navigator.clipboard)navigator.clipboard.writeText(n).catch(()=>{});alert('Copiado: '+n)}
+function previewShot(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=ev=>{let im=document.getElementById('proofPreview');im.src=ev.target.result;im.style.display='block'};r.readAsDataURL(f)}
+function sendAllToADM(){let conf=document.getElementById('confirmMsg').value.trim();if(!selRenda||!selDays||!conf){document.getElementById('payMsg').innerText='Escolhe renda, dias e cola mensagem';return}payments.push({code:window._payCode||'QM-0000',renda:selRenda,days:selDays,total:window._payTotal||0,msg:conf,status:'pendente'});saveAll();renderAdmin();document.getElementById('payMsg').innerText='✅ Enviado para ADM. Código: '+(window._payCode||'')}
+
+function setTheme(t){document.body.setAttribute('data-theme',t);try{localStorage.setItem('qm_theme',t)}catch(e){}}
+function cycleTheme(){
+  let themes=['classico','escuro','ouro-preto','cativante','verde','azul'];
+  let cur=document.body.getAttribute('data-theme');
+  let idx=themes.indexOf(cur);
+  let nxt=themes[(idx+1)%themes.length];
+  setTheme(nxt);
+}
+
+Object.assign(window,{
+  cycleTheme,openInstall,doInstall,toggleInstallEditor,saveInstallConfig,resetInstallConfig,
+  openClientPopup,openSellerRegister,showSection,loginClient,filterCat,render,
+  likeProd,deleteMyProducts,showNav,hideSections,hideNotif,handleNotifClick,submitSeller,countDesc,addPhotos,
+  handlePubProof,publishProductCORRECT,adminLogin,adminLogout,changePin,setTheme,openAssign,showAssignList,
+  updateProdStatus,removeProdAdm,approveSeller,suspendSeller,blockSeller,deleteSellerDef,
+  suspendClient,blockClient,deleteClientDef,approvePay,sendBroadcast,sendIndividual,
+  toggleAdmBlock,openSellerGeneralList,selectCakeTab,setBubbleVisible,stageAdFile,clearStagedAd,submitStagedAd,destroyAdNow,
+  toggleBubbleMute,toggleBonusList,setBonusMode,giveFreeDays,selectRenda,selectDays,copyNum,
+  previewShot,sendAllToADM,addToCart,openCart,closeCart,changeCartQty,clearCart,checkoutCart,
+  claimActiveFee,addSellerComplaint,reportProductComplaint,seedInitialFirestoreDocs
+});
+
+document.getElementById('admSecret').addEventListener('click',()=>{
+  let now=Date.now();
+  if(now-lastClick>800)admClicks=0;
+  admClicks++;lastClick=now;
+  if(admClicks>=3){
+    openAdminArea();
+    admClicks=0;
+  }
+});
+
+document.getElementById('pinSecretAdm').addEventListener('click',()=>{
+  if(!admLogged){alert('Primeiro faz login como ADM');return}
+  let now=Date.now();
+  if(now-pinLast>800)pinClicks=0;
+  pinClicks++;pinLast=now;
+  if(pinClicks>=3){
+    if(!pinUnlocked){
+      pinUnlocked=true;
+      document.getElementById('changePinBox').classList.remove('hidden');
+      alert('Faixa desbloqueada - Podes trocar PIN');
+    }else{
+      pinUnlocked=false;
+      document.getElementById('changePinBox').classList.add('hidden');
+      alert('Faixa bloqueada de novo');
+    }
+    pinClicks=0;
+  }
+});
+
+(function(){
+  const c=document.getElementById('cartBubble');
+  if(!c)return;
+  let drag=false,moved=false,sx=0,sy=0,ox=0,oy=0;
+  function start(e){
+    drag=true;moved=false;window._cartDragged=false;
+    const t=e.touches?e.touches[0]:e;
+    sx=t.clientX;sy=t.clientY;
+    const r=c.getBoundingClientRect();ox=r.left;oy=r.top;
+  }
+  function move(e){
+    if(!drag)return;
+    const t=e.touches?e.touches[0]:e;
+    if(Math.abs(t.clientX-sx)>5||Math.abs(t.clientY-sy)>5)moved=true;
+    if(moved){e.preventDefault();window._cartDragged=true;}
+    c.style.left=Math.max(6,Math.min(window.innerWidth-c.offsetWidth-6,ox+t.clientX-sx))+'px';
+    c.style.top=Math.max(162,Math.min(window.innerHeight-c.offsetHeight-64,oy+t.clientY-sy))+'px';
+    c.style.right='auto';
+  }
+  function end(){
+    drag=false;
+    setTimeout(()=>{window._cartDragged=false;},60);
+  }
+  c.addEventListener('mousedown',start);c.addEventListener('touchstart',start,{passive:false});
+  document.addEventListener('mousemove',move);document.addEventListener('touchmove',move,{passive:false});
+  document.addEventListener('mouseup',end);document.addEventListener('touchend',end);
+})();
+
+(function(){
+  const b=document.getElementById('adBubble');
+  const dragHandle=document.getElementById('adBubbleDragHandle');
+  const resizeHandle=document.getElementById('adBubbleResizeHandle');
+  if(!b||!dragHandle||!resizeHandle)return;
+
+  let mode=null,sx=0,sy=0,ox=0,oy=0,ow=0,oh=0;
+
+  function getPoint(e){
+    if(e.touches && e.touches.length>0)return e.touches[0];
+    if(e.changedTouches && e.changedTouches.length>0)return e.changedTouches[0];
+    return e;
+  }
+
+  function startDrag(e){
+    if(e.target && e.target.closest('button'))return;
+    if(e.target && e.target.closest('#adBubbleResizeHandle'))return;
+    mode='drag';
+    const pt=getPoint(e);
+    sx=pt.clientX;
+    sy=pt.clientY;
+    const r=b.getBoundingClientRect();
+    ox=r.left;
+    oy=r.top;
+    b.style.left=ox+'px';
+    b.style.top=oy+'px';
+    b.style.right='auto';
+    b.style.bottom='auto';
+    if(e.cancelable)e.preventDefault();
+  }
+
+  function startResize(e){
+    e.stopPropagation();
+    mode='resize';
+    const pt=getPoint(e);
+    sx=pt.clientX;
+    sy=pt.clientY;
+    const r=b.getBoundingClientRect();
+    ox=r.left;
+    oy=r.top;
+    ow=r.width;
+    oh=r.height;
+    b.style.left=ox+'px';
+    b.style.top=oy+'px';
+    b.style.right='auto';
+    b.style.bottom='auto';
+    if(e.cancelable)e.preventDefault();
+  }
+
+  function moveAny(e){
+    if(!mode)return;
+    if(e.cancelable)e.preventDefault();
+    const pt=getPoint(e);
+    const dx=pt.clientX-sx;
+    const dy=pt.clientY-sy;
+
+    if(mode==='drag'){
+      const minTop=6;
+      const maxLeft=Math.max(6,window.innerWidth-b.offsetWidth-6);
+      const maxTop=Math.max(minTop,window.innerHeight-b.offsetHeight-64);
+      const nx=Math.max(6,Math.min(maxLeft,ox+dx));
+      const ny=Math.max(minTop,Math.min(maxTop,oy+dy));
+      b.style.left=Math.round(nx)+'px';
+      b.style.top=Math.round(ny)+'px';
+    }else if(mode==='resize'){
+      const maxW=Math.min(window.innerWidth-ox-6,window.innerWidth*0.94);
+      const maxH=Math.min(window.innerHeight-oy-64,window.innerHeight*0.7);
+      const nw=Math.max(90,Math.min(maxW,ow+dx));
+      const nh=Math.max(65,Math.min(maxH,oh+dy));
+      b.style.width=Math.round(nw)+'px';
+      b.style.height=Math.round(nh)+'px';
+    }
+  }
+
+  function endAny(){
+    mode=null;
+  }
+
+  dragHandle.addEventListener('touchstart',startDrag,{passive:false});
+  dragHandle.addEventListener('mousedown',startDrag);
+  b.addEventListener('touchstart',function(e){
+    if(e.target===b || e.target===document.getElementById('adBubbleMediaWrap') || e.target===document.getElementById('adBubbleEmpty')){
+      startDrag(e);
+    }
+  },{passive:false});
+
+  resizeHandle.addEventListener('touchstart',startResize,{passive:false});
+  resizeHandle.addEventListener('mousedown',startResize);
+
+  document.addEventListener('touchmove',moveAny,{passive:false});
+  document.addEventListener('mousemove',moveAny);
+  document.addEventListener('touchend',endAny,{passive:false});
+  document.addEventListener('touchcancel',endAny,{passive:false});
+  document.addEventListener('mouseup',endAny);
+})();
+
+setInterval(()=>{purgeOldProductPhotos();},15000);
+setInterval(()=>{purgeExpiredAds();scheduleNextLoopAd();},60000);
+
+try{
+  purgeOldProductPhotos();
+  applyInstallConfigUI();
+  applyBubbleVisibility();
+  fillCats();render();renderAdmin();renderSellerOrders();renderSellerComplaints();updateCartBadge();
+  initFirestoreSync();
+  initPublicAdsSync();
+  let savedTheme=localStorage.getItem('qm_theme');if(savedTheme)setTheme(savedTheme);
+  let savedClient=localStorage.getItem('qm_client');if(savedClient){let b=document.getElementById('clientBtnTop');b.innerHTML='✅<br>Cadastrado';}
+}catch(e){
+  const statusEl=document.getElementById('syncStatus');
+  if(statusEl)statusEl.innerText='● Modo local';
+  render();
+}
+</script>
+</body>
+</html>
