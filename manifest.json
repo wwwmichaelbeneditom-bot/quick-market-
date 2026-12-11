@@ -1,0 +1,27 @@
+{
+  "name": "Quick Market - Mercado Rápido | MBM",
+  "short_name": "Quick Market",
+  "description": "Onde Moçambique compra e vende rápido. Plataforma digital de anúncios e compras.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fff7ed",
+  "theme_color": "#111111",
+  "lang": "pt",
+  "categories": ["shopping", "business", "marketplace"],
+  "icons": [
+    {
+      "src": "./logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
